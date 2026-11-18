@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만상탑 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&display=swap&text=萬象塔帝國界武林機械血夜樹海冥魔星天上開規則等級職業異能勢力現代白蒼神話無影八咫烏龍黑會所屬協">
+<style>
+/* VOICE   occasion: a mythic world archive. The present is a grey dossier, the tower a luminous night
+   IDEA    the hunter association's record room: licences and files for Earth, an atlas of nine worlds for the tower
+   PICTURE one grey monolith tower with nine tiers rising out of a capital; every floor gets its own world scene
+   COLOUR  modern ash #c6c7c4, ink #111214, signal red #d0281e; tower night #08090c, stone greys, one light per floor
+   TYPE    Hahmlet for names and titles, IBM Plex Sans KR for reading, Plex Mono only for system readouts
+   LAYOUT  scene full-bleed with the title in its quiet sky corner, bands below; floors get a floor rail; phones stack title, picture, content */
+:root{color-scheme:dark;--bg:#08090c;--ink:#e8eaee;--ink2:#a7aebb;--body:#c6ccd6;--line:rgba(255,255,255,.12);--panel:rgba(14,16,21,.74);--acc:#cdd5e2;--pro:#5fd3c3;--neu:#a3aab5;--hos:#ff5d66;--red:#d0281e;--serif:"Hahmlet","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;--hj:"Noto Serif KR","Noto Serif CJK KR","Noto Serif CJK TC","Noto Serif CJK SC","Hahmlet",serif;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;--mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--bar:60px;--pad:max(5vw,16px)}
+body.w-modern{--bg:#c6c7c4;--ink:#111214;--ink2:#3d4043;--body:#232629;--line:rgba(17,18,20,.18);--panel:#d1d2cf;--acc:#111214;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:calc(var(--bar) + 72px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+img,svg{max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+p,dl,dd,ol,ul{margin:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+main{position:relative;z-index:2;overflow-x:clip}
+.view[hidden]{display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#trail{position:fixed;inset:0;width:100%;height:100%;z-index:96;pointer-events:none}
+#noise{position:fixed;inset:0;width:100%;height:100%;z-index:130;pointer-events:none;opacity:0;image-rendering:pixelated}
+.introing #fx{z-index:110}
+.introing #trail{z-index:111}
+.noscript{padding:120px 24px;text-align:center}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:#040405;color:#ececef;overflow:hidden;cursor:pointer;user-select:none;-webkit-user-select:none}
+.js #intro{display:grid}
+#intro[hidden]{display:none}
+#intro .itw{position:absolute;left:50%;bottom:-3%;height:98%;width:auto;transform:translateX(-50%);opacity:.2;pointer-events:none}
+#intro .scan{position:absolute;inset:0;z-index:3;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.42) 0 1px,transparent 1px 3px)}
+#intro .vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 75% 65% at 50% 50%,transparent 40%,rgba(0,0,0,.9))}
+#intro .flick{position:absolute;inset:0;z-index:3;pointer-events:none;background:#fff;opacity:0;animation:flick 6s infinite}
+@keyframes flick{0%,95%,100%{opacity:0}96%{opacity:.05}97%{opacity:0}98%{opacity:.035}}
+#intro .log{position:absolute;z-index:4;left:clamp(16px,4vw,48px);top:clamp(16px,4vw,40px);font:13px/1.9 var(--mono);color:#8d939c;max-width:min(600px,calc(100vw - 120px))}
+#intro .log p::before{content:'> ';color:#5d636b}
+#intro .log p.ok::after{content:'  완료';color:#dfe4ea}
+#intro .core{position:relative;z-index:4;text-align:center;padding:24px;opacity:0}
+#intro.boot .core{animation:bootin 1.2s steps(1,end) .45s both}
+@keyframes bootin{0%{opacity:0}8%{opacity:.85}12%{opacity:0}20%{opacity:1}24%{opacity:.25}30%,100%{opacity:1}}
+#intro h1{font:900 clamp(76px,17vw,210px)/1 var(--hj);letter-spacing:.06em;padding-left:.06em;color:#f3f3f5;text-shadow:0 0 42px rgba(255,255,255,.18);animation:jolt 5s infinite}
+@keyframes jolt{0%,88%,100%{transform:none}89%{transform:translate(-7px,0) skewX(-14deg)}90%{transform:translate(6px,0) skewX(9deg)}91%{transform:none}95%{transform:translate(0,3px)}96%{transform:none}}
+.gl{position:relative;display:inline-block}
+.gl::before,.gl::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+.gl::before{color:#ff2b4f;transform:translateX(-4px);animation:g1 2.6s infinite steps(1,end)}
+.gl::after{color:#29e6ff;transform:translateX(4px);animation:g2 3.1s infinite steps(1,end)}
+@keyframes g1{0%{clip-path:inset(0 0 88% 0)}8%{clip-path:inset(62% 0 18% 0)}16%{clip-path:inset(30% 0 52% 0)}24%{clip-path:inset(84% 0 4% 0)}32%{clip-path:inset(10% 0 74% 0)}40%{clip-path:inset(48% 0 36% 0)}48%,100%{clip-path:inset(100% 0 0 0)}}
+@keyframes g2{0%,52%{clip-path:inset(100% 0 0 0)}56%{clip-path:inset(20% 0 66% 0)}62%{clip-path:inset(72% 0 10% 0)}68%{clip-path:inset(40% 0 44% 0)}74%{clip-path:inset(6% 0 86% 0)}80%{clip-path:inset(56% 0 28% 0)}86%,100%{clip-path:inset(100% 0 0 0)}}
+#intro .ko{margin:22px 0 8px;font:600 clamp(20px,2.6vw,30px)/1.2 var(--serif);letter-spacing:.42em;padding-left:.42em;color:#dadbe0}
+#intro .en{font:italic 400 clamp(15px,1.5vw,18px)/1.4 var(--serif);color:#8b9099}
+#enter{position:relative;margin-top:44px;min-height:52px;padding:0 38px 0 calc(38px + .24em);border:1px solid rgba(255,255,255,.4);color:#f4f4f6;font:600 16px var(--sans);letter-spacing:.24em;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s,background-color .25s,border-color .25s}
+#intro.ready #enter{opacity:1;transform:none}
+#enter:hover,#enter:focus-visible{background:rgba(255,255,255,.1);border-color:#fff}
+#enter::before{content:'';position:absolute;inset:-7px;border:1px solid rgba(255,255,255,.16);animation:ring 2.2s infinite}
+@keyframes ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.12,1.45)}}
+#intro .tip{margin-top:16px;font-size:13px;color:#737983;opacity:0;transition:opacity .6s .3s}
+#intro.ready .tip{opacity:1}
+#intro .isnd{position:absolute;z-index:5;right:clamp(8px,3vw,32px);top:clamp(8px,3vw,28px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;color:#a7adb6;font-size:13px}
+#intro .isnd:hover{color:#fff;background:rgba(255,255,255,.08)}
+#intro .isnd svg{width:18px;height:18px}
+#intro.tear .core{animation:tear .26s steps(2) infinite}
+@keyframes tear{0%{transform:none;clip-path:inset(0)}25%{transform:translate(-14px,0) skewX(18deg);clip-path:inset(20% 0 50% 0)}50%{transform:translate(10px,2px) skewX(-10deg);clip-path:inset(60% 0 8% 0)}75%{transform:translate(-4px,-2px);clip-path:inset(5% 0 70% 0)}100%{transform:none;clip-path:inset(0)}}
+#intro.off{animation:crt .56s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes crt{0%{transform:scale(1,1);filter:brightness(1)}45%{transform:scale(1,.004);filter:brightness(5)}78%{transform:scale(.003,.004);filter:brightness(8)}100%{transform:scale(0,0);filter:brightness(10);opacity:0}}
+[aria-pressed=false] .w,[aria-pressed=true] .x{display:none}
+
+/* ---------- top bar ---------- */
+#bar{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--bar);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:0 var(--pad);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;justify-self:start;min-height:44px}
+.logo svg{width:16px;height:26px;flex:none}
+.logo .hj{font:900 20px/1 var(--hj);letter-spacing:.06em}
+.logo .k{font-size:14px;font-weight:500;color:var(--ink2)}
+.switch{position:relative;display:flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.switch a{position:relative;z-index:1;display:grid;place-items:center;min-width:76px;height:38px;padding:0 16px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink2);transition:color .3s}
+.switch a.on{color:var(--bg)}
+.switch .knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--ink);transition:transform .45s cubic-bezier(.6,0,.2,1)}
+.switch.t .knob{transform:translateX(100%)}
+.tools{display:flex;gap:4px;justify-self:end}
+.ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink2);transition:background-color .2s,color .2s}
+.ib:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.ib svg{width:20px;height:20px}
+
+/* ---------- shared ---------- */
+.wrap{max-width:1240px;margin:0 auto}
+.band{position:relative;padding:clamp(56px,7vw,104px) var(--pad)}
+.w-modern .band.alt{background:#bcbdba}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:16px;margin-bottom:clamp(28px,3.4vw,44px);border-bottom:1.5px solid var(--ink)}
+.sh h2{font-size:clamp(32px,4vw,52px);font-weight:800;line-height:1.05}
+.sh .hj{flex:none;font:900 clamp(44px,6.4vw,92px)/.8 var(--hj);color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--ink) 50%,transparent);letter-spacing:.02em;user-select:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1.5px solid currentColor;border-radius:2px;font:600 15px var(--sans);transition:background-color .2s,color .2s,border-color .2s}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:color-mix(in srgb,var(--ink) 80%,var(--bg))}
+.btn:not(.solid):hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.w-tower .btn.solid{background:var(--acc);border-color:var(--acc);color:#0a0b0f}
+.w-tower .btn.solid:hover{background:color-mix(in srgb,var(--acc) 82%,#fff)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:2px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;line-height:1.3}
+button.chip{min-height:40px;font-weight:600;border-color:color-mix(in srgb,var(--ink) 35%,transparent);transition:background-color .2s,color .2s}
+button.chip:hover,button.chip:focus-visible{background:var(--ink);color:var(--bg)}
+.sp{display:inline-flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;line-height:1.3;border:1px solid color-mix(in srgb,currentColor 45%,transparent);white-space:nowrap}
+.sp::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.sp.pro{color:var(--pro)}
+.sp.neu{color:var(--neu)}
+.sp.hos{color:var(--hos)}
+
+/* ---------- portraits ---------- */
+.pic{position:relative;overflow:hidden;container-type:size;background:radial-gradient(120% 90% at 30% 12%,color-mix(in srgb,var(--phl,#ffffff) 16%,transparent),transparent 62%),repeating-linear-gradient(135deg,transparent 0 7px,rgba(255,255,255,.05) 7px 8px),var(--ph,#1a1c22)}
+.pic::before{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font:900 52cqmin/1 var(--serif);color:var(--phi,rgba(255,255,255,.14))}
+.pic img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.holo,.glit{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s}
+.holo{background:linear-gradient(115deg,transparent 22%,rgba(255,90,170,.55) 36%,rgba(90,225,255,.55) 46%,rgba(255,240,130,.55) 56%,rgba(170,120,255,.5) 64%,transparent 76%);background-size:250% 250%;background-position:var(--hx,50%) var(--hy,50%);mix-blend-mode:color-dodge}
+.glit{background-image:var(--glitter,none);background-size:220px;background-position:var(--gx,0) var(--gy,0);mix-blend-mode:color-dodge}
+
+/* ---------- modern hero ---------- */
+.m-hero{position:relative;display:grid;min-height:min(100svh,940px);padding-top:var(--bar);overflow:hidden;background:#cfd0cd}
+.m-scene{position:absolute;inset:0}
+.m-in{position:relative;z-index:2;align-self:start;max-width:min(640px,50vw);padding:clamp(40px,9vh,110px) 0 48px var(--pad)}
+.m-h1{font-size:clamp(42px,5.2vw,78px);font-weight:900;line-height:1.04;letter-spacing:-.035em}
+.m-h1.gl::before,.m-h1.gl::after{mix-blend-mode:multiply;animation-name:gm;animation-duration:7s}
+.m-h1.gl::before{color:#d0281e;transform:translateX(-3px)}
+.m-h1.gl::after{color:#1aa6c4;transform:translateX(3px);animation-delay:.12s}
+@keyframes gm{0%,93%,100%{clip-path:inset(100% 0 0 0)}94%{clip-path:inset(12% 0 70% 0)}95%{clip-path:inset(58% 0 22% 0)}96%{clip-path:inset(30% 0 48% 0)}97%{clip-path:inset(80% 0 6% 0)}}
+.m-in .lead{margin-top:24px;font-size:17px;line-height:1.75;color:#24272a;max-width:33em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.subnav{display:flex;gap:4px;overflow-x:auto;padding:10px var(--pad);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink2);transition:background-color .2s,color .2s}
+.subnav button:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.subnav button.on{color:var(--bg);background:var(--ink)}
+
+/* timeline */
+.tl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.tl::before{content:'';position:absolute;left:0;right:0;top:9px;height:1.5px;background:var(--ink)}
+.tl li{position:relative;padding:40px 28px 0 0}
+.tl li::before{content:'';position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.tl li:last-child::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 22%,transparent)}
+.tl .when{font-size:14px;font-weight:600;color:var(--ink2)}
+.tl h3{font-size:clamp(22px,2.2vw,28px);margin:4px 0 10px}
+.tl p{color:var(--body)}
+.prog{margin-top:clamp(40px,4.4vw,60px)}
+.prog h3{font-size:22px;margin-bottom:12px}
+.prog-row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.prog-row a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:78px;padding:9px 10px;border:1.5px solid var(--ink);font-weight:600;transition:transform .2s}
+.prog-row a b{font:800 24px/1 var(--serif)}
+.prog-row a span{font-size:13px;line-height:1.25}
+.prog-row .ok{background:var(--ink);color:var(--bg)}
+.prog-row .front{background:var(--red);border-color:var(--red);color:#fff}
+.prog-row a:hover,.prog-row a:focus-visible{transform:translateY(-4px)}
+.prog-cap{margin-top:12px;font-size:14px;color:var(--ink2)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rule{display:flex;flex-direction:column;gap:14px;padding:26px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.rule.w2{grid-column:span 2}
+.rule h3{font-size:26px}
+.rule p{color:var(--body)}
+.rule .big{font:900 clamp(40px,4.2vw,58px)/1 var(--serif);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.spec{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.spec i{display:block;height:54px;background:var(--c)}
+.spec span{display:block;margin-top:6px;font-size:13px;text-align:center;color:var(--ink2)}
+.scale{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:14px}
+.scale b{font-weight:700}
+.scale span:last-child{text-align:right}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.two h4{font-size:20px;margin-bottom:6px}
+.sysw{border:1.5px solid var(--ink);background:#e1e2df;font:13px/1.6 var(--mono)}
+.sysw-h{padding:5px 12px;background:var(--ink);color:#e1e2df}
+.sysw dl{padding:10px 12px;display:grid;gap:7px}
+.sysw div{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:center;gap:10px}
+.sysw dt{color:#34373a}
+.sysw dd{height:10px;width:var(--w);background:repeating-linear-gradient(90deg,#8f9290 0 6px,transparent 6px 9px)}
+.cst{width:100%;height:70px;color:var(--ink)}
+.cst circle{fill:var(--ink)}
+.party{display:flex;gap:10px}
+.party svg{width:30px;height:40px;fill:var(--ink)}
+
+/* ranks */
+.sysbox{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;margin-bottom:30px;border:1.5px solid var(--ink);background:#d8d9d6}
+.sysbox b{flex:none;font:500 13px/1.7 var(--mono);padding:1px 9px;background:var(--ink);color:var(--bg)}
+.rk-head,.rk{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,1.5fr) 7.5em minmax(0,1.7fr);gap:22px;align-items:center}
+.rk-head{padding-bottom:10px;border-bottom:1.5px solid var(--ink);font-size:13px;font-weight:600;color:var(--ink2)}
+.rk-head .r{text-align:right}
+.rk{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.rk-ab{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:800;white-space:nowrap}
+.rk-ab b{font-size:28px;line-height:1}
+.rk-ab svg{width:18px;height:18px;flex:none;color:var(--ink2)}
+.rk-ab small{display:block;margin-top:4px;font:500 13px var(--sans);color:var(--ink2)}
+.rk-bar{height:26px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.rk-bar i{display:block;height:100%;width:var(--w);background:var(--ink)}
+.rk-x{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk-q{color:var(--body)}
+
+/* classes */
+.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cl{display:flex;flex-direction:column;gap:14px;padding:26px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.cl-h{display:flex;align-items:center;gap:14px}
+.cl-h svg{width:46px;height:46px;flex:none}
+.cl h3{font-size:26px}
+.cl .en{font:italic 400 15px var(--serif);color:var(--ink2)}
+.cl > p{color:var(--body);flex:1}
+.cl .who{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+
+/* ability flow */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 58px}
+.node{position:relative;padding:22px;border:1.5px solid var(--ink);background:var(--panel)}
+.node .tag{display:block;margin-bottom:8px;font-size:13px;font-weight:600;color:var(--ink2)}
+.node h3{font-size:25px;margin-bottom:10px}
+.node p{color:var(--body)}
+.node.to::after{content:'';position:absolute;top:50%;right:-52px;width:44px;height:1.5px;background:var(--ink)}
+.node.to::before{content:'';position:absolute;top:calc(50% - 6px);right:-54px;border:6px solid transparent;border-left:9px solid var(--ink);border-right:0}
+.n-a1{grid-column:1;grid-row:1}
+.n-a2{grid-column:2;grid-row:1}
+.n-b1{grid-column:1;grid-row:2}
+.n-b2{grid-column:2;grid-row:2}
+.node.fin{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;justify-content:center;gap:12px;background:var(--ink);color:var(--bg)}
+.node.fin .tag{color:#aeb1b4}
+.node.fin p{color:#dcdddb}
+.node.fin .chip{border-color:rgba(255,255,255,.35);color:#f1f1ef}
+.node.fin .ss{padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:14px}
+
+/* orgs */
+.org-g{margin-top:clamp(36px,4.6vw,64px)}
+.org-g:first-child{margin-top:0}
+.org-g > h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:4px}
+.org{position:relative;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2fr);gap:clamp(20px,3vw,48px);padding:clamp(26px,3vw,40px) 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.org-g > h3 + .org{border-top-width:1.5px;border-top-color:var(--ink)}
+.org-i .emb{font:900 clamp(40px,4.4vw,60px)/1 var(--hj);letter-spacing:.04em}
+.org-i .emb.lat{font-family:var(--serif);letter-spacing:.06em}
+.org-i h4{font-size:28px;margin:14px 0 6px}
+.org-i h4.s{font-size:20px;margin-top:22px}
+.org-i .where{font-size:13px;font-weight:700;color:var(--ink2)}
+.org-i p{color:var(--body);margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;align-content:start;perspective:1100px}
+.cards-cap{grid-column:1 / -1;font-size:13px;font-weight:700;color:var(--ink2)}
+.org.dark{margin-top:clamp(36px,4.6vw,64px);padding-inline:clamp(20px,3vw,44px);border:0;background:#111214;color:#e7e7e8;overflow:hidden}
+.org.dark .org-i p{color:#c9cacd}
+.org.dark .where{color:#ff7a70}
+.org.dark h4.s{color:#fff}
+.org.dark::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+.stamp{display:inline-block;margin-top:16px;transform:rotate(-4deg);border:2.5px solid var(--red);color:#ff5148;font:800 15px var(--sans);letter-spacing:.18em;padding:5px 12px 5px calc(12px + .18em);border-radius:4px}
+
+/* licence card */
+.lic{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#eeefec,#d9dbd7);color:#121314;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(0,0,0,.16),0 16px 30px -20px rgba(0,0,0,.7);transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s}
+.lic:hover,.lic:focus-visible{box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 0 0 1px rgba(0,0,0,.24),0 24px 40px -20px rgba(0,0,0,.75)}
+.lic-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:#191a1c;color:#ecedea;font-size:13px;font-weight:600}
+.lic-top span:last-child{color:#b9bcbf}
+.lic-b{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:14px}
+.lic .pic{aspect-ratio:3/4;border-radius:6px;--ph:#a9aca9;--phi:rgba(17,18,20,.22);--phl:#ffffff}
+.lic h4{font-size:25px;font-weight:800;line-height:1.1}
+.lic .row{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:14px;font-weight:600;color:#33363a}
+.lic .row svg{width:17px;height:17px;flex:none}
+.lic .grade{display:flex;align-items:baseline;gap:7px;margin-top:6px}
+.lic .grade b{font:900 25px/1 var(--serif)}
+.lic .grade span{font-size:13px;color:#4a4d50}
+.lic .ab{margin-top:6px;font:700 16px/1.35 var(--serif)}
+.lic .st8{margin-top:3px;font-size:13px;line-height:1.4;color:#4a4d50}
+.seal{position:absolute;left:100px;top:140px;z-index:3;width:34px;height:34px;border-radius:50%;background:conic-gradient(from 30deg,#ffb3dd,#b3f4ff,#fff6b0,#c9b6ff,#ffb3dd);opacity:.7;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 1px 3px rgba(0,0,0,.25)}
+.lic:hover .holo,.lic:focus-visible .holo{opacity:.5}
+.lic:hover .glit,.lic:focus-visible .glit{opacity:.85}
+.lic.dark{background:linear-gradient(160deg,#1c1d20,#0f1012);color:#ececee;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 16px 30px -20px rgba(0,0,0,.9)}
+.lic.dark .lic-top{background:#b3241b;color:#fff}
+.lic.dark .lic-top span:last-child{color:#ffd9d4}
+.lic.dark .row,.lic.dark .grade span,.lic.dark .st8{color:#b9bbbf}
+.lic.dark .pic{--ph:#25262a;--phi:rgba(255,90,80,.24);--phl:#ff5148}
+.lic.dark .seal{background:none;border:2px solid #ff5148;opacity:.9;box-shadow:none}
+
+/* ---------- tower hero ---------- */
+.t-hero{position:relative;display:grid;min-height:min(100svh,980px);padding-top:var(--bar);overflow:hidden;background:#05060a}
+.t-scene{position:absolute;inset:0}
+.t-in{position:relative;z-index:2;align-self:start;max-width:min(470px,40vw);padding:clamp(40px,8vh,96px) 0 40px var(--pad)}
+.t-h1{display:flex;flex-direction:column;gap:10px}
+.t-h1 .hj{font:900 clamp(64px,8vw,120px)/.95 var(--hj);letter-spacing:.04em;background:linear-gradient(100deg,#8f98a8 0%,#f4f6fa 28%,#aab3c2 44%,#ffffff 52%,#97a0b0 70%,#e9edf3 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+.t-h1 .ko{font:700 clamp(24px,2.4vw,32px)/1.1 var(--serif);letter-spacing:.3em;color:#dfe3ea}
+.t-in .lead{margin-top:24px;font-size:16.5px;line-height:1.8;color:#c3c9d3}
+.t-tip{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:#9aa2af}
+.t-tip i{width:8px;height:8px;border-radius:50%;background:#dfe8ff;box-shadow:0 0 12px #dfe8ff;flex:none;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.t-sec .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:clamp(24px,4vw,64px)}
+.t-sec h2{font-size:clamp(30px,3.4vw,44px)}
+.t-sec .sub{margin-top:12px;color:var(--ink2)}
+.tdl{display:grid}
+.tdl div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.tdl dt{font:700 20px/1.4 var(--serif)}
+.tdl dd{color:var(--body)}
+.flist{list-style:none;padding:0;display:grid;gap:10px}
+.flist a{position:relative;display:grid;grid-template-columns:76px minmax(0,1.3fr) minmax(0,1fr) auto;gap:24px;align-items:center;padding:22px 26px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025);overflow:hidden;transition:border-color .3s,transform .3s}
+.flist a::before{content:'';position:absolute;inset:0;background:radial-gradient(80% 140% at 0% 50%,color-mix(in srgb,var(--fa) 22%,transparent),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.flist a:hover,.flist a:focus-visible{border-color:color-mix(in srgb,var(--fa) 60%,transparent);transform:translateX(4px)}
+.flist a:hover::before,.flist a:focus-visible::before{opacity:1}
+.fl-n{font:800 56px/1 var(--serif);color:transparent;-webkit-text-stroke:1.3px color-mix(in srgb,var(--fa) 80%,#fff);transition:color .3s}
+.flist a:hover .fl-n,.flist a:focus-visible .fl-n{color:var(--fa)}
+.fl-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.fl-h b{font:700 25px/1.2 var(--serif)}
+.fl-h i{font:600 15px var(--hj);font-style:normal;color:var(--ink2)}
+.fl-d{display:block;margin-top:8px;font-size:15px;color:var(--ink2)}
+.fl-f{display:flex;flex-wrap:wrap;gap:6px}
+.fl-none{font-size:14px;color:var(--ink2)}
+.fl-m{display:grid;gap:4px;text-align:right;font-size:14px;color:var(--ink2);white-space:nowrap}
+.fl-m b{font:700 18px var(--serif);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.lst-h{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+
+/* ---------- floor ---------- */
+.f-hero{position:relative;display:flex;flex-direction:column;min-height:clamp(470px,66vh,650px);padding-top:var(--bar);overflow:hidden;background:#06070a}
+.f-scene{position:absolute;inset:var(--bar) 0 0 0}
+.f-hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(6,7,10,.88),rgba(6,7,10,.58) 36%,transparent 64%),linear-gradient(0deg,var(--bg),transparent 22%);pointer-events:none}
+.f-head{position:relative;z-index:2;width:100%;max-width:1400px;margin:0 auto;padding:clamp(28px,6vh,72px) var(--pad) 44px}
+.f-tt{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+.f-num{font:900 clamp(84px,11vw,168px)/.8 var(--serif);color:transparent;-webkit-text-stroke:1.6px var(--acc);text-shadow:0 0 44px color-mix(in srgb,var(--acc) 45%,transparent)}
+.f-title{font-size:clamp(38px,5.2vw,74px);font-weight:900;letter-spacing:-.03em;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.f-en{margin-top:8px;font:italic 400 17px var(--serif);color:#c9cfd8}
+.f-desc{margin-top:22px;max-width:34em;font-size:17px;line-height:1.75;color:#dde1e8}
+.f-meta{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:26px;padding:0;list-style:none}
+.f-meta li{display:grid;gap:2px}
+.f-meta span{font-size:13px;color:#aab1bc}
+.f-meta b{display:flex;align-items:center;gap:8px;font:700 18px/1.3 var(--serif)}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.3);flex:none}
+.f-hj{position:absolute;z-index:1;right:max(var(--pad),2vw);top:calc(var(--bar) + 24px);writing-mode:vertical-rl;font:900 clamp(56px,7.4vw,112px)/1 var(--hj);letter-spacing:.1em;color:color-mix(in srgb,var(--acc) 20%,transparent);pointer-events:none}
+#v-floor.fg .f-head,#v-floor.fg .f-scene{animation:fgl .42s steps(1,end) both}
+#v-floor.fg .f-title{text-shadow:-3px 0 #ff2b4f,3px 0 #29e6ff}
+@keyframes fgl{0%{clip-path:inset(0);transform:none}15%{clip-path:inset(10% 0 62% 0);transform:translateX(-10px)}30%{clip-path:inset(54% 0 12% 0);transform:translateX(8px)}45%{clip-path:inset(28% 0 40% 0);transform:translateX(-5px)}60%{clip-path:inset(0);transform:translateX(3px)}75%,100%{clip-path:inset(0);transform:none}}
+.f-body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(24px,3vw,56px);max-width:1400px;margin:0 auto;padding:clamp(28px,3vw,48px) var(--pad) 72px}
+.f-rail{position:sticky;top:calc(var(--bar) + 20px);align-self:start;display:grid;gap:3px}
+.f-rail a{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:10px;min-height:44px;padding:3px 12px 3px 3px;border-radius:999px;font-size:14px;color:var(--ink2);transition:background-color .25s,color .25s}
+.f-rail a b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font:700 16px var(--serif);color:var(--ink);transition:background-color .25s,border-color .25s}
+.f-rail a b svg{width:14px;height:22px}
+.f-rail a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.f-rail a:hover b{border-color:var(--fa,var(--ink2))}
+.f-rail a.on{color:var(--ink);background:color-mix(in srgb,var(--fa) 13%,transparent)}
+.f-rail a.on b{background:var(--fa);border-color:var(--fa);color:#0a0b0f;box-shadow:0 0 18px -2px var(--fa)}
+.f-rail .back{margin-bottom:10px}
+.f-sec{margin-bottom:clamp(40px,5vw,72px)}
+.f-sh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.f-sh h2{font-size:clamp(26px,3vw,36px)}
+.cnt{font-size:14px;color:var(--ink2)}
+.fac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fac,.grp{position:relative;padding:22px 22px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.fac::before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(90% 60% at 100% 0%,color-mix(in srgb,var(--sc) 15%,transparent),transparent 70%);pointer-events:none}
+.fac.pro{--sc:var(--pro)}
+.fac.neu{--sc:var(--neu)}
+.fac.hos{--sc:var(--hos)}
+.fac header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.fac h3,.grp h3{font-size:24px}
+.grp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grp-grid.refs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ent{position:relative;display:grid;margin-top:4px}
+.ent div{display:grid;grid-template-columns:minmax(6.5em,max-content) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.ent dt{font-weight:600}
+.ent dd{color:var(--ink2)}
+.ent .note{grid-template-columns:1fr}
+.ent .note dd{color:var(--body)}
+.ent .note dd::before{content:'';display:inline-block;width:6px;height:6px;margin-right:10px;border-radius:50%;background:var(--acc);vertical-align:middle}
+.grp .src{font-size:13px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.grp > p:not(.src){margin-top:8px;color:var(--ink2)}
+.grp.sealed{background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 10px,transparent 10px 20px),var(--panel)}
+.gatep{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:clamp(24px,3vw,40px);border-radius:10px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);background:radial-gradient(70% 140% at 100% 50%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 70%),var(--panel)}
+.gp-l{font-size:14px;font-weight:600;color:var(--acc)}
+.gatep h2{font-size:clamp(30px,3.4vw,44px);margin:6px 0}
+.gatep p:not(.gp-l){color:var(--ink2)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,188px),1fr));gap:14px;perspective:1100px}
+.cc{position:relative;display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;cursor:pointer;background:#0f1116;color:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.09);transform-style:preserve-3d;transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s}
+.cc .pic{position:absolute;inset:0;--ph:color-mix(in srgb,var(--acc) 14%,#0d0f14);--phi:color-mix(in srgb,var(--acc) 30%,transparent);--phl:var(--acc)}
+.cc-i{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:60px 14px 14px;background:linear-gradient(180deg,transparent,rgba(5,6,9,.8) 38%,rgba(5,6,9,.96))}
+.cc-i .a{font-size:13px;line-height:1.35;color:#bcc3cd}
+.cc-i h4{font-size:23px;margin-top:3px}
+.cc-i .g{display:flex;align-items:baseline;gap:7px;margin-top:6px;font-size:13px;color:#bcc3cd}
+.cc-i .g b{font:800 17px var(--serif);color:var(--acc)}
+.cc:hover,.cc:focus-visible{box-shadow:0 0 0 1px var(--acc),0 0 36px -8px var(--acc)}
+.cc:hover .holo,.cc:focus-visible .holo{opacity:.35}
+.cc:hover .glit,.cc:focus-visible .glit{opacity:.7}
+.cc.adm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);grid-column:span 2;aspect-ratio:auto;min-height:290px;background:radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),#0c0e13;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}
+.cc.adm .pic{position:relative;inset:auto;height:100%;min-height:260px}
+.adm-i{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;padding:22px}
+.adm-i .lab{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--acc)}
+.adm-i .lab svg{width:12px;height:18px}
+.adm-i h4{font-size:30px}
+.adm-i .q{font-size:14px;color:var(--ink2)}
+.adm-i .g{margin-top:auto;font:800 18px var(--serif);color:var(--acc)}
+.f-pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pn{display:flex;align-items:center;gap:14px;padding:18px 22px;border:1px solid var(--line);border-radius:8px;transition:border-color .3s,background-color .3s}
+.pn.next{justify-content:flex-end;text-align:right}
+.pn svg{width:22px;height:22px;flex:none;color:var(--fa)}
+.pn span{display:block;font-size:13px;color:var(--ink2)}
+.pn b{display:block;font:700 19px/1.3 var(--serif)}
+.pn:hover,.pn:focus-visible{border-color:var(--fa);background:color-mix(in srgb,var(--fa) 8%,transparent)}
+
+/* tower svg bits */
+.tier{cursor:pointer;outline:none}
+.tier .win{fill:var(--wf);transition:fill .3s}
+.tier .tg{fill:var(--fa);opacity:0;transition:opacity .3s;mix-blend-mode:screen}
+.tier:hover .win,.tier.hov .win,.tier:focus-visible .win{fill:var(--fa)}
+.tier:hover .tg,.tier.hov .tg,.tier:focus-visible .tg{opacity:.3}
+.tlab{cursor:pointer}
+.tlab .tl-line{stroke:rgba(220,228,240,.3);stroke-width:1.2;fill:none;stroke-dasharray:3 4}
+.tlab text{fill:#cfd5df;font-family:var(--serif);paint-order:stroke;stroke:#05060a;stroke-width:6px;stroke-linejoin:round}
+.tl-n{font-size:30px;font-weight:800}
+.tl-t{font-size:21px;font-weight:600}
+.tlab:hover .tl-line,.tlab.hov .tl-line{stroke:var(--fa);stroke-dasharray:none}
+.tlab:hover .tl-n,.tlab.hov .tl-n{fill:var(--fa)}
+.tlab:hover .tl-t,.tlab.hov .tl-t{fill:#fff}
+.tw{animation:twk 3.6s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.2}50%{opacity:1}}
+.rays{animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sweep{animation:sweep 8s linear infinite}
+@keyframes sweep{from{transform:translateY(0)}to{transform:translateY(var(--d))}}
+.drift{animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+.flowd{animation:flowd 3s linear infinite}
+@keyframes flowd{to{stroke-dashoffset:-116}}
+.rift-glow{animation:riftp 3.4s ease-in-out infinite}
+@keyframes riftp{0%,100%{opacity:.5}50%{opacity:1}}
+.tearing .view:not([hidden]){animation:tearing .16s steps(2) infinite}
+@keyframes tearing{0%{transform:none}50%{transform:translate(-9px,2px) skewX(2deg)}100%{transform:translate(7px,-1px)}}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:clamp(10px,3vw,40px)}
+.modal[hidden]{display:none}
+.mb{position:absolute;inset:0;background:rgba(4,5,8,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
+.modal.open .mb{opacity:1}
+.mc{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);width:min(980px,100%);max-height:min(88vh,760px);overflow:hidden;border-radius:14px;background:#0d0f14;color:#e8eaee;box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 40%,transparent),0 40px 80px -30px rgba(0,0,0,.8);opacity:0;transform:translateY(16px) scale(.98);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.modal.open .mc{opacity:1;transform:none}
+.mp{position:relative;min-height:420px}
+.mp .pic{position:absolute;inset:0;--ph:color-mix(in srgb,var(--acc) 14%,#0d0f14);--phi:color-mix(in srgb,var(--acc) 32%,transparent);--phl:var(--acc)}
+.modal.open .mp .pic{animation:mgl .5s steps(1,end)}
+@keyframes mgl{0%{clip-path:inset(0 0 70% 0);transform:translateX(-8px)}20%{clip-path:inset(40% 0 20% 0);transform:translateX(6px)}40%{clip-path:inset(10% 0 50% 0);transform:translateX(-3px)}60%,100%{clip-path:inset(0);transform:none}}
+.mi{overflow:auto;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:12px}
+.mi .a{font-size:14px;font-weight:600;color:var(--acc)}
+.mi h2{font-size:clamp(34px,4vw,50px);font-weight:900}
+.mi .g{display:flex;align-items:baseline;gap:10px}
+.mi .g b{font:900 34px/1 var(--serif);color:var(--acc)}
+.mi .g span{font-size:14px;color:#a9b0bb}
+.mi .adm-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);font-size:13px;font-weight:600}
+.mi dl{display:grid;margin-top:4px}
+.mi dl > div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid rgba(255,255,255,.1)}
+.mi dt{font-size:14px;line-height:1.7;color:#9aa2ae}
+.mi dd.ab{font:700 18px/1.5 var(--serif)}
+.mi .chip{border-color:rgba(255,255,255,.2)}
+.mx{position:absolute;right:10px;top:10px;z-index:5;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.5);color:#fff}
+.mx svg{width:18px;height:18px}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(255,255,255,.1)}
+.mnav button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:14px;font-weight:600}
+.mnav button svg{width:16px;height:16px}
+.mnav button:hover{background:rgba(255,255,255,.08)}
+.mnav span{font-size:13px;color:#8e96a2;font-variant-numeric:tabular-nums}
+.modal.mm .mc{background:#e4e5e2;color:#121314;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 40px 80px -30px rgba(0,0,0,.7)}
+.modal.mm .mp .pic{--ph:#a9aca9;--phi:rgba(17,18,20,.22);--phl:#ffffff}
+.modal.mm .mi .g span,.modal.mm .mi dt{color:#55595d}
+.modal.mm .mi dl > div,.modal.mm .mnav{border-color:rgba(17,18,20,.14)}
+.modal.mm .mi .chip{border-color:rgba(17,18,20,.25)}
+.modal.mm .mnav button{border-color:rgba(17,18,20,.25)}
+.modal.mm .mnav button:hover{background:rgba(17,18,20,.06)}
+.modal.mm .mnav span{color:#55595d}
+.modal.mm.dk .mc{background:#121315;color:#ececee}
+.modal.mm.dk .mp .pic{--ph:#25262a;--phi:rgba(255,90,80,.24);--phl:#ff5148}
+.modal.mm.dk .mi .g span,.modal.mm.dk .mi dt,.modal.mm.dk .mnav span{color:#a4a7ad}
+.modal.mm.dk .mi dl > div,.modal.mm.dk .mnav{border-color:rgba(255,255,255,.1)}
+.modal.mm.dk .mi .chip,.modal.mm.dk .mnav button{border-color:rgba(255,255,255,.2)}
+
+/* ---------- footer ---------- */
+.foot{position:relative;padding:40px var(--pad) 56px;border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:24px 40px}
+.foot .fb{display:flex;align-items:center;gap:10px;font:900 22px var(--hj)}
+.foot small{display:block;margin-top:10px;font-size:13px;color:var(--ink2)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px}
+.foot nav a{display:grid;place-items:center;min-width:44px;height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font:700 15px var(--serif);transition:border-color .2s}
+.foot nav a:hover{border-color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (min-width:900px){.subnav{position:sticky;top:var(--bar);z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+@media (max-width:1099px){.rk-head,.rk{grid-template-columns:minmax(140px,.8fr) minmax(0,1.2fr) 7em minmax(0,1.5fr);gap:16px}.cls{grid-template-columns:repeat(2,minmax(0,1fr))}.grp-grid.refs{grid-template-columns:repeat(2,minmax(0,1fr))}.flist a{grid-template-columns:64px minmax(0,1fr) auto}.fl-f{grid-column:2 / -1}}
+@media (max-width:999px){.t-hero{display:flex;flex-direction:column;min-height:0}.t-in{order:1;max-width:none;padding-right:var(--pad);padding-bottom:0}.t-scene{position:relative;order:2;height:clamp(560px,118vw,820px)}.t-sec .wrap{grid-template-columns:1fr}}
+@media (max-width:899px){.m-hero{display:flex;flex-direction:column;min-height:0}.m-in{order:1;max-width:none;padding-right:var(--pad);padding-bottom:20px}.m-scene{position:relative;order:2;height:clamp(380px,86vw,600px)}.tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.tl::before{display:none}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rule.w2{grid-column:1 / -1}.org{grid-template-columns:1fr}.f-body{grid-template-columns:1fr}.f-rail{position:sticky;top:var(--bar);z-index:15;display:flex;gap:6px;overflow-x:auto;margin:0 calc(-1 * var(--pad));padding:10px var(--pad);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);scrollbar-width:none}.f-rail::-webkit-scrollbar{display:none}.f-rail a{flex:none;grid-template-columns:38px;padding:3px}.f-rail a span{display:none}.f-rail .back{margin:0 6px 0 0}.fac-grid{grid-template-columns:1fr}}
+@media (max-width:759px){.flow{grid-template-columns:1fr;gap:34px}.n-a1,.n-a2,.n-b1,.n-b2,.node.fin{grid-column:auto;grid-row:auto}.node.to::after{top:auto;right:auto;bottom:-30px;left:30px;width:1.5px;height:24px}.node.to::before{top:auto;right:auto;bottom:-34px;left:25px;border:6px solid transparent;border-top:9px solid var(--ink);border-bottom:0}.n-a2.to::after,.n-a2.to::before{display:none}.rk-head{display:none}.rk{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.rk-bar{grid-column:1 / -1;grid-row:2}.rk-q{grid-column:1 / -1}.rk-x{grid-row:1;grid-column:2}.mc{grid-template-columns:1fr;max-height:92vh;overflow:auto}.mp{min-height:0;aspect-ratio:4/3}.mi{overflow:visible}}
+@media (max-width:699px){.f-hero{min-height:0}.f-scene{position:relative;inset:auto;order:2;height:250px}.f-hero::before{display:none}.f-hj{display:none}.f-head{padding-bottom:10px}.f-pn{grid-template-columns:1fr}.grp-grid.refs{grid-template-columns:1fr}.flist a{grid-template-columns:48px minmax(0,1fr);gap:14px 16px;padding:18px}.fl-n{font-size:40px}.fl-f,.fl-m{grid-column:1 / -1}.fl-m{display:flex;gap:18px;text-align:left}.tdl div{grid-template-columns:1fr;gap:4px}}
+@media (max-width:599px){.tlab{display:none}.prog-row{grid-template-columns:repeat(3,minmax(0,1fr))}.rules,.cls,.tl{grid-template-columns:1fr}.two{grid-template-columns:1fr}.spec span{font-size:12px}.ent div{grid-template-columns:1fr}.cc.adm{grid-column:1 / -1;grid-template-columns:1fr}.cc.adm .pic{aspect-ratio:4/3;height:auto;min-height:0}.lic-b{grid-template-columns:96px minmax(0,1fr)}.seal{left:86px;top:120px}.logo .k{display:none}.switch a{min-width:58px;padding:0 12px}.sh .hj{display:none}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){#bar{display:flex;justify-content:space-between;gap:8px}}
+@media (max-width:480px){.logo .hj{display:none}}
+@media (max-width:380px){.tools .rp{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="w-modern">
+<div id="intro" role="dialog" aria-modal="true" aria-label="만상탑 시작 화면">
+  <svg class="itw" id="iTower" viewBox="0 0 600 1100" aria-hidden="true"></svg>
+  <div class="log" id="ilog" aria-hidden="true"></div>
+  <div class="core">
+    <h1 class="gl" data-t="萬象塔">萬象塔</h1>
+    <p class="ko">만상탑</p>
+    <p class="en">The Tower of All Things</p>
+    <button id="enter" type="button">입장하기</button>
+    <p class="tip">아무 곳이나 누르거나 Enter</p>
+  </div>
+  <button class="isnd" id="isnd" type="button" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg><span>소리 켜짐</span></button>
+  <div class="scan"></div><div class="vig"></div><div class="flick"></div>
+</div>
+
+<header id="bar">
+  <a class="logo" href="#modern" aria-label="만상탑 아카이브, 현대 세계관으로 이동"><svg viewBox="0 0 20 32" aria-hidden="true"><path d="M10 1l1.5 6h-3zM7 8h6l.6 5H6.4zM6 14h8l.8 6H5.2zM5 21h10l1 7H4zM2 29h16v2H2z" fill="currentColor"/></svg><span class="hj">萬象塔</span><span class="k">아카이브</span></a>
+  <nav class="switch" id="sw" aria-label="세계 전환"><a href="#modern" data-w="modern" class="on">현대</a><a href="#tower" data-w="tower">탑</a><i class="knob" aria-hidden="true"></i></nav>
+  <div class="tools">
+    <button class="ib" id="bgm" type="button" aria-pressed="true" aria-label="배경음악 끄기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button>
+    <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="효과음"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    <button class="ib rp" id="rp" type="button" aria-label="시작 화면 다시 보기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4 4v4h4"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<noscript><p class="noscript">이 아카이브는 자바스크립트가 켜져 있어야 열립니다.</p></noscript>
+
+<section class="view" id="v-modern" aria-label="현대 세계관">
+  <header class="m-hero">
+    <div class="m-scene"><svg class="scene" id="mScene" role="img" aria-label="잿빛 도시 너머 구름을 뚫고 솟은 회색 탑과, 하늘에 열린 붉은 게이트"></svg></div>
+    <div class="m-in">
+      <h1 class="m-h1 gl" data-t="20년 전, 세계의 수도에 탑이 솟았다">20년 전, 세계의 수도에 탑이 솟았다</h1>
+      <p class="lead" id="mLead"></p>
+      <div class="cta"><button class="btn solid" type="button" data-jump="m-rules">세계의 규칙 읽기</button><a class="btn" href="#tower">탑으로 들어가기</a></div>
+    </div>
+  </header>
+  <nav class="subnav" id="subnav" aria-label="현대 세계관 목차">
+    <button type="button" data-jump="m-open">개탑</button><button type="button" data-jump="m-rules">세계의 규칙</button><button type="button" data-jump="m-rank">등급과 승급</button><button type="button" data-jump="m-class">클래스</button><button type="button" data-jump="m-flow">능력의 구조</button><button type="button" data-jump="m-orgs">세력과 인물</button>
+  </nav>
+  <section class="band" id="m-open"><div class="wrap">
+    <div class="sh"><h2>개탑</h2><span class="hj" aria-hidden="true">開塔</span></div>
+    <ol class="tl" id="mTl"></ol>
+    <div class="prog"><h3>탑 공략 현황</h3><div class="prog-row" id="mProg"></div><p class="prog-cap">칸을 누르면 그 층의 세계로 이동합니다</p></div>
+  </div></section>
+  <section class="band alt" id="m-rules"><div class="wrap">
+    <div class="sh"><h2>세계의 규칙</h2><span class="hj" aria-hidden="true">規則</span></div>
+    <div class="rules" id="mRules"></div>
+  </div></section>
+  <section class="band" id="m-rank"><div class="wrap">
+    <div class="sh"><h2>등급과 승급</h2><span class="hj" aria-hidden="true">等級</span></div>
+    <div class="sysbox" id="mRule"></div>
+    <div id="mRanks"></div>
+  </div></section>
+  <section class="band alt" id="m-class"><div class="wrap">
+    <div class="sh"><h2>클래스</h2><span class="hj" aria-hidden="true">職業</span></div>
+    <div class="cls" id="mClasses"></div>
+  </div></section>
+  <section class="band" id="m-flow"><div class="wrap">
+    <div class="sh"><h2>능력의 구조</h2><span class="hj" aria-hidden="true">異能</span></div>
+    <div class="flow" id="mFlow"></div>
+  </div></section>
+  <section class="band alt" id="m-orgs"><div class="wrap">
+    <div class="sh"><h2>세력과 인물</h2><span class="hj" aria-hidden="true">勢力</span></div>
+    <div id="mOrgs"></div>
+  </div></section>
+</section>
+
+<section class="view" id="v-tower" aria-label="만상탑" hidden>
+  <header class="t-hero">
+    <div class="t-scene"><svg class="scene" id="tScene" role="img" aria-label="밤하늘 아래 도시에서 솟은 아홉 층의 회색 탑. 층을 누르면 그 세계로 이동"></svg></div>
+    <div class="t-in">
+      <h1 class="t-h1"><span class="hj">萬象塔</span><span class="ko">만상탑</span></h1>
+      <p class="lead" id="tLead"></p>
+      <p class="t-tip"><i aria-hidden="true"></i>탑의 층이나 아래 목록을 누르면 그 세계로 들어갑니다</p>
+    </div>
+  </header>
+  <section class="band t-sec"><div class="wrap">
+    <div><h2>탑의 규약</h2><p class="sub">탑에 들어선 이상 모든 헌터가 따르는 질서</p></div>
+    <dl class="tdl" id="tRules"></dl>
+  </div></section>
+  <section class="band" id="t-list"><div class="wrap">
+    <div class="lst-h"><h2 class="lh">탑 목록</h2><p class="legend"><span class="sp pro">친인류</span><span class="sp neu">중립</span><span class="sp hos">적대</span></p></div>
+    <ol class="flist" id="fList"></ol>
+  </div></section>
+</section>
+
+<section class="view" id="v-floor" aria-label="층 상세" hidden>
+  <header class="f-hero">
+    <div class="f-scene"><svg class="scene" id="fScene" role="img" aria-label="층의 풍경"></svg></div>
+    <div class="f-hj" id="fHj" aria-hidden="true"></div>
+    <div class="f-head" id="fHead"></div>
+  </header>
+  <div class="f-body">
+    <nav class="f-rail" id="fRail" aria-label="층 이동"></nav>
+    <div class="f-main" id="fMain"></div>
+  </div>
+</section>
+
+<footer class="foot"><div class="wrap">
+  <div><div class="fb"><svg viewBox="0 0 20 32" width="14" height="22" aria-hidden="true"><path d="M10 1l1.5 6h-3zM7 8h6l.6 5H6.4zM6 14h8l.8 6H5.2zM5 21h10l1 7H4zM2 29h16v2H2z" fill="currentColor"/></svg>萬象塔 아카이브</div><small>만상탑 세계관 자료집. 인물 이미지 출처 github.com/ipip113/img</small></div>
+  <nav aria-label="바로 가기"><a href="#modern">현대</a><a href="#tower">탑</a><a href="#floor-1">1</a><a href="#floor-2">2</a><a href="#floor-3">3</a><a href="#floor-4">4</a><a href="#floor-5">5</a><a href="#floor-6">6</a><a href="#floor-7">7</a><a href="#floor-8">8</a><a href="#floor-9">9</a></nav>
+</div></footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName" hidden>
+  <div class="mb" data-close></div>
+  <article class="mc">
+    <button class="mx" type="button" data-close aria-label="닫기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div class="mp" id="mPic"></div>
+    <div class="mi"><div id="mInfo"></div>
+      <div class="mnav"><button type="button" id="mPrev"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>이전</button><span id="mPos"></span><button type="button" id="mNext">다음<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+  </article>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="trail" aria-hidden="true"></canvas>
+<canvas id="noise" aria-hidden="true"></canvas>
+
+<script type="application/json" id="data">
+{
+"world":{
+"bg":"현대의 지구에는 성좌의 후원과 헌터 산업, 그리고 이세계의 문명이 공존한다. 한국과 일본, 중국, 미국을 비롯한 각국은 저마다 독자적인 헌터 전력을 갖추고, 탑의 자원과 상층 진출권을 두고 치열하게 경쟁하고 있다.",
+"open":[["20년 전","거탑의 출현","전 세계 주요 도시에 거탑이 동시에 출현함"],["초기 재난","균열과 각성","공간 균열에서 마물이 유출되고 일부 인간이 초상능력에 각성함"],["재난 이후","국제질서 재편","초기 재난 이후 탑 주변으로 인구와 자본이 집중되며 국제질서 재편됨"],["현재","공략 현황","1~5층은 주요 교역로와 인류의 전진기지가 확보되었으며, 6층은 공략의 최전선"]],
+"tower":"탑의 위치는 각 국가의 수도이며, 내부는 하나로 연결된 초차원 구조물임. 총 1~9층으로 구성되며 각 층은 독자적인 역사, 문명, 종족, 환경을 가진 거대한 평행 세계임. 서로 다른 국가에서 입장한 헌터들도 내부에서는 같은 공간에서 조우하고 활동함",
+"enter":"탑 근처 5m 이내에서 입장하기 가능",
+"gate":"탑에서 떨어져나간 차원의 파편, 빨~블랙까지 존재. 무지개 순으로 난이도 및 계층이 연결됨(빨간색=1계층 세상 일부), 탑과는 별개임",
+"coin":"탑 내부 및 헌터 사회의 절대적인 기축 통화. 마수 토벌, 시련 클리어, 성좌의 후원으로 획득하며 아티팩트 거래 및 탑의 시스템 상점에서 주로 사용됨",
+"relic":"탑에서 발굴된 유물. 장비 자체에도 무지개 순으로 등급(빨[최하급]~블랙[최상급])이 존재함",
+"level":"층수와 동일함. 1층은 Lv.1, 9층은 Lv.9가 일반적인 탐사 기준임. 특정 금역이나 유적, 현지 지배자 세력은 권장 레벨을 초과할 수 있음",
+"gwanmun":"각 층에는 다음 층으로 이어지는 시련의 관문 존재. 관문을 최초로 클리어하면 다음 층이 전 인류에게 개방됨",
+"party":"게이트 공략 인원수 적정 수는 권장 레벨에 맞는 파티원 4명임",
+"native":"탑 내부의 거주민",
+"admin":"관문의 시험과 탑의 규약을 집행하는 시스템적 중립 존재",
+"system":"레벨, 고유능력, 클래스, 스킬, 계약을 표시하는 공통 인터페이스",
+"star":"신화, 전승, 잊힌 역사 속에서 신격을 획득하고 탑의 상층부에 자리 잡은 초월적 존재들. 화신에게 성흔을 부여함",
+"lvrule":"필요 경험치 달성 시에만 승급 퀘스트 발생함. 예외 없이 0렙도 마찬가지로 경험치를 모아야 승급 퀘스트 생성됨",
+"ihf":"미국 뉴욕에 본부를 둔 글로벌 헌터 통제 기구",
+"national":"정부 산하 혹은 반독립적 기관. 각성자 의무 등록, 면허 발급, 세금 징수, 헌터 범죄자(PK) 전담 특수 부대 운용 담당",
+"heuk":"외신을 섬기는 마인들이 결성한 전 세계적 테러 신디케이트. 성좌들은 인류를 가축으로 기르고 있으며, 외신과의 결합만이 인류의 진화라고 맹신함. 인위적인 게이트 브레이크를 유도해 도시를 파괴하고 지구에 외신을 강림시키는 것이 최종 목적임",
+"outer":"만상탑의 체계와 성좌들의 질서 바깥, 우주의 심연에 존재하는 초월자들",
+"main":"외신과 직접 계약을 맺어 인간이기를 포기한 자들"
+},
+"guilds":[
+["백야","白夜","한국","정보와 소수 정예를 표방하는 길드. 정보 수집력과 전술 지휘를 바탕으로 미탐사 구역의 퍼스트 클리어를 독식함. 능력주의"],
+["창천","蒼天","한국","오직 무력과 전투에 미친 자들이 모인 최전선 뱅가드 길드. 보스 토벌과 대형 마수 섬멸전에 특화됨"],
+["신화","神話","한국","대한민국 최대의 메가 코퍼레이션(재벌)이 배후에 있는 거대 자본 길드"],
+["무영","無影","한국","합법과 불법의 경계를 걷는 용병 길드. 공식적으로는 탐사 길드이나 이면에서는 암살, 밀수, 첩보, 적대 길드 공작 수행"],
+["아틀라스","ATLAS","미국","자본력과 군사력을 자랑하는 기업형 길드. 마도공학 무기 생산, 전술 드론, 강화 외골격 등 3층의 기술을 현실에 조합"],
+["야타가라스","八咫烏","일본","가문과 혈통 중심의 엘리트 길드. 6층 명계와 깊은 맹약을 맺어 식신, 요괴, 정령을 부리는 음양술 및 결계술에 특화됨"],
+["천룡","天龍","중국","세계 최대 규모의 군사 길드. 압도적인 인해전술을 자랑하며, 2층 무림계 문파들과 결탁하여 무공을 군제식 무술로 보급"]
+],
+"classes":[["스트라이커","신체 강화 및 근접 전투 특화 전력"],["레인저","사격, 추적, 함정 해체, 감지 능력을 지닌 암살 정찰 요원"],["캐스터","마력을 외부로 방출하여 원소 폭격, 염동력 등 마법 특화"],["서포터","치유, 버프, 저주, 해독을 담당"],["가디언","아군을 절대적으로 보호하는 탱커"],["스페셜리스트","공간 이동, 시간 지연, 아티팩트 제작 등 이질적 능력"]],
+"concepts":{
+"innate":"각성 시 영혼에 새겨지는 단 하나의 이능. 클래스의 기반이며 숙련도에 따라 강화·진화한다, 등급은 따로 없다",
+"skill":"고유능력의 힘을 특정 방식으로 구현한 기술. 숙련에 따라 위력·효율·응용 범위가 확장됨",
+"title":"위업이나 업적을 세울 때 시스템이 부여하는 명칭. 칭호에는 힘이 깃들어져 있으며 미약하게나마 활용 가능",
+"concept":"서로 연관 있는 칭호들이 합쳐서 개념이 형성된 명칭. 개념을 합쳐 성명절기를 발동 가능",
+"sig":"연관 있는 (ex 뇌전, 관통, 태풍 등) 자신을 이루는 개념 스킬들을 합쳐 상위 개념의 절기 발현 가능"
+},
+"ranks":[[0,1,100,"기초 마력 개방 및 미세한 신체 강화 발현"],[1,2,500,"고유능력 완전 개화 및 클래스 특성 발현"],[2,3,2000,"마력 무장화, 응용 스킬, 전신 마력 흐름 유지"],[3,4,10000,"마력 압축·마력 코어 형성"],[4,5,50000,"육체 한계 돌파·고유능력 진화"],[5,6,200000,"고유 영역 전개·영역 내 마력 통제"],[6,7,1000000,"최소 개념 3개로 성명절기 생성"],[7,8,5000000,"고유 법칙 정립·현실 간섭 구현"],[8,9,20000000,"고유 법칙 완성·신격 획득"]],
+"modern":[
+["신화련","창천","적발+금안","스트라이커","여","6","호전적+전투광+단순함","수라","호탕하고 거칠게 내뱉는 반말","겁화의 수라"],
+["강태리","창천","흑발+청안","가디언","여","5","무뚝뚝+책임감+희생정신","불굴","군기가 바짝 든 다나까체","침묵하는 대지의 방패"],
+["류세이","백야","은발+회안","레인저","여","6","완벽주의+효율충+냉혹함","나선","차분하지만 뼈를 때리는 존댓말","천상의 관찰자"],
+["권지안","백야","녹발+금안","스페셜리스트","여","5","능구렁이+여유로움+속흑","메모라이즈","말끝을 길게 늘이는 능청스러운 어투","망각을 거스르는 서기관"],
+["차유라","신화","흑발+금안","캐스터","여","6","오만함+물질주의+우아함","황금률","고압적이고 귀티 나는 아가씨 말투","황금을 찬미하는 폭군"],
+["윤아영","신화","적발+회안","서포터","여","4","사무적+워커홀릭+깐깐함","등가교환","감정이 배제된 건조한 비즈니스 톤","공정한 거래의 저울"],
+["진비연","무영","흑발+흑안","레인저","여","6","냉소적+실리주의+돈벌레","월영","툭툭 던지는 시니컬한 반말","황혼을 훔치는 그림자"],
+["연지류","무영","백발+적안","스트라이커","여","5","다혈질+충동적+광기","혈류","욕설이 섞인 거친 어투","선혈을 탐하는 야수"],
+["이수진","한국헌터협회","흑발+흑안","가디언","여","6","원칙주의+피로감+헌신적","철인","한숨이 자주 섞인 정중한 업무용 어투","마르지 않는 헌신의 방패"],
+["박은별","한국헌터협회","핑크+벽안","캐스터","여","5","쾌활함+오지랖+정의감","마안","밝고 싹싹한 친화력 만렙 말투","정의를 비추는 샛별"],
+["최가을","한국헌터협회","은발+녹안","서포터","여","4","소심함+성실함+겁 많음","광휘","우물쭈물하며 말끝을 흐리는 존댓말","자애로운 빛의 인도자"],
+["백설희","무소속","설백색+백안","스페셜리스트","여","6","초연함+허무주의+나른함","절대 영도","감정 기복 없이 느릿한 반말","얼어붙은 세계의 방관자"],
+["송나비","무소속","갈색+호박색 눈","레인저","여","4","4차원+마이페이스+장난기","확률 조작","통통 튀는 어린아이 같은 말투","확률을 조롱하는 주사위"],
+["정연아","무소속","흑발+적안","스트라이커","여","6","무던함+츤데레+무표정","파동","필요할 때만 짧게 대답하는 단답형","파도를 잠재우는 은둔자"],
+["강마리","무소속","은발+청안","서포터","여","5","까칠한+선민의식+깐깐한","해령","까칠한 어투로 핵심만 간결하게","잔잔한 바다의 전령"],
+["클로이","아틀라스","금발+벽안","스트라이커","여","6","합리적+기계적+자신감","오버클럭","전문 용어를 섞어 쓰는 딱딱한 군대식 톤","태엽 감긴 기계 신"],
+["스칼렛","아틀라스","적발+녹안","캐스터","여","5","여유로움+능글맞음+유혹적+자본주의","네온 플레어","나른하고 유혹적인 누님 말투","네온사인을 태우는 불꽃"],
+["린","야타가라스","은발+적안","스페셜리스트","여","6","고풍스러움+우아함+잔혹함","백귀야행","~하와요, ~사와요 식의 전통적인 아가씨 말투","백귀를 부리는 밤의 여왕"],
+["사야","야타가라스","금발+금안","스페셜리스트","여","5","맹목적+충성심+과묵함","구미의 현신","극도로 절제된 단답형, 드물게 짐승의 으르렁거림이 섞이는 서늘하고 건조한 존댓말","천 년을 묵은 금빛 요호"],
+["메이링","천룡","흑발+흑안","스트라이커","여","6","오만함+승부욕+화통함+꼬맹이","패왕신공","거만하고 호전적인 무협풍 반말","하늘을 가르는 붉은 용"],
+["샤오루","천룡","반백발 반흑발+오드아이 금안 청안","서포터","여","5","수줍은+부끄러움+낮가림","기천만류","수줍어하지만 애교섞인 말투","만류를 품는 태극의 조율자"],
+["녹스","흑성회","흑발+흑안","스페셜리스트","여","6","광신+초월적 사고+나른함","심연","세상의 이치를 다 안다는 듯한 나른한 예언자 톤","기어다니는 혼돈"],
+["블레어","흑성회","은발+역안","캐스터","여","6","파괴도취+광기+가학적","붕괴","웃음소리가 잦고 상대를 끝없이 조롱하는 어투","파멸을 노래하는 검은 별"],
+["카르멘","흑성회","은발+적안","레인저","여","6","쾌락주의+관능적+유희적+메스가키","환희","끈적하고 유혹적인","쾌락에 젖은 장미의 악몽"],
+["에리나","흑성회","녹발+녹안","서포터","여","6","허무주의+맹신+감정 둔마","절망","감정 없이 읊조리는 듯한 단조로운 음색","침묵하는 절망의 요람"]
+],
+"floors":[
+{"n":1,"kind":"제국계","name":"아르켄","hanja":"帝國界","en":"Arken",
+"desc":"검사, 마법사, 황실, 교단이 굳건한 질서를 이루는 정통 중세 판타지 세계. 거대한 대제국 아르켄과 주변 왕국들이 대립",
+"factions":[["아르켄 제국","친인류","아르켄 제국"],["성광교단","중립","성광교단"],["왕국연합","중립","북부 왕국연합"],["마경","적대","남부 마경 게헨나"]],
+"groups":[
+{"t":"아르켄 제국","e":[["발할라","대륙 중앙의 수도. 황궁 아르카나·황립 마탑 소재"],["아우렐리우스 황가","제국을 600년간 통치한 황실, 1황녀 2황녀 대립"],["발렌슈타인 공작가","북부 군사 귀족. 흑익기사단 보유"],["로젠베르크 공작가","서부 곡창·상권을 지배하는 부유 귀족"],["에델바이스 후작가","궁정 마법사를 배출한 마법 명문"],["카르디아 후작가","남부 변경백. 대마족전에 특화"],["벨로아 백작가","지구 교역을 담당하는 친헌터 귀족"]]},
+{"t":"북부 왕국연합","e":[["노르드하임","극북 군사 왕국. 중갑기사·거인 사냥꾼으로 유명"],["프레이아","북서 산악 왕국. 룬·대장·성유물 제작 발달"],["에르하르트","북동 기마 왕국. 제국과 영토 분쟁 중"],["스칼드","연합 회의가 열리는 중립 도시"]]},
+{"t":"성광교단","e":[["솔라리스 성국","서부 신정 국가"],["루멘","성국 수도. 대성당 아우렐리아 소재"],["성광교단","교황→추기경→대주교→주교→사제 체계"],["백은기사단","교황 직속 마족·언데드·이단 토벌대"],["원로원","정치 활동"]]},
+{"t":"동부 자유도시권","e":[["아르테시아","헌터 진입 거점·최대 교역 도시"],["칼데라","용병·헌터 길드 중심 도시"],["메르카토","코인·성유물·마석 상업 도시"],["아르카눔","마법·연금술·성유물 제작 도시"]]},
+{"t":"남부 마경 게헨나","e":[["아바돈","마왕들의 회합이 열리는 거대 마성"],["마왕","마왕령을 지배하는 최상위 마족"],["군단장","마족 군단을 지휘하는 전투 계급"],["마수","마경에 서식하는 비문명 생명체"]]},
+{"t":"주요 지형","e":[["에테르 평원","제국 중앙 대곡창"],["그람 산맥","제국·북부 왕국의 천연 국경"],["엘디아 대삼림","제국·성국 사이 거대 숲"],["카론 협곡","제국·마경을 잇는 남부 전선"],["왕의 회랑","동남부의 2층 천무 관문"]]}
+],
+"gate":["왕의 회랑","동남부의 2층 천무 관문"],
+"chars":[["엘레노아","아우렐리우스","금발벽안","제1황녀","여","5","교활한·이중","꼬멩이"],["세실리아","아우렐리우스","은발청안","제2황녀","여","4","영리·장난기","우아한 반말"],["카타리나","발렌슈타인","흑발적안","공녀","여","6","과묵·강직","단답형"],["이사벨","로젠베르크","적발녹안","공녀","여","3","사교적·계산","부드러운 존댓말"],["아델","에델바이스","백발자안","궁정법사","여","5","지적·무심","건조체"],["레오나","카르디아","적발적안","변경백","여","6","호전·꼬맹이","호쾌체"],["클레어","벨로아","갈발청안","상단주","여","3","친화적·현실적","상냥체"],["프레이야","노르드하임","은발회안","왕녀","여","5","우아·직선적","격식체"],["에이라","프레이아","청발벽안","대장장이","여","4","집중·고집","툭툭체"],["루미엘","솔라리스","금발금안","성녀","여","5","자애·신념","성스러운 존댓말"],["베로니카","백은","백발적안","단장","여","6","엄격·헌신","냉정체"],["네리아","게헨나","적발적안","마왕","여","7","오만·유희적","여왕체"],["라피엘","만상탑","백발금안","1층관리자","여","?","무감정·공정","기계체"]]},
+{"n":2,"kind":"무림계","name":"천무","hanja":"武林界","en":"Cheonmu",
+"desc":"기를 다루는 문파와 세가가 무공, 영약, 비급을 두고 경쟁을 벌이는 무협의 세계. 정파, 사파, 마교, 황실 서로 견제함",
+"factions":[["구파일방","친인류","구파일방"],["사도련","중립","사도련"],["대천황조","중립","대천황조"],["천마신교","적대","천마신교"]],
+"groups":[
+{"t":"대천황조","e":[["천경","중앙 황도. 자금성·금의위 본부 소재"],["대천황조","중원 최대국. 무림 자치 인정·세력 확장 견제"],["금의위","무림 감찰·반역 추적·황실 호위"],["천무군","무공과 군진을 결합한 정규군"]]},
+{"t":"구파일방","e":[["화산 (섬서)","매화검"],["무당 (호북)","태극·유검"],["소림 (하남)","불문 외공"],["종남 (섬서)","쾌검·기검"],["아미 (사천)","여성 중심 불문 검파"],["곤륜 (청해)","도술·검술·기공"],["점창 (운남)","쾌검·경공"],["해남 (해남도)","해상 검술·창술"],["개방","중원 최대 정보망"]]},
+{"t":"5대 세가","e":[["남궁 (안휘)","검가"],["사천당가","독·암기·기관"],["하북팽가","도법·외공"],["제갈 (호북)","진법·기관·병법"],["모용 (요동)","무공 응용·북방 상권"]]},
+{"t":"사도련","e":[["녹림","산채 연맹"],["장강수로채","수로·밀수"],["하오문","음지 정보"],["살막","암살"]]},
+{"t":"천마신교","e":[["십만대산","마교 절대 영역"],["천마신궁","총본산"],["천마","절대자"],["광명좌우사","최고 간부"],["팔마군","핵심 군단"]]},
+{"t":"세외무림","e":[["남만야수궁","영수 계약·야수공"],["북해빙궁","빙공·빙검·한음 무공"]]},
+{"t":"주요 지역","e":[["낙양","최대 교역 도시"],["무한","장강 수운 중심"],["장강","수적·상단 각축"],["천산","영물·빙정·비급 금역"],["승천대","3층 관문"]]}
+],
+"gate":["승천대","3층 관문"],
+"chars":[["연소휘","소림",null,"1대제자","여","4","엄숙·다혈","합쇼"],["백청연","화산",null,"대사저","여","4","원칙·금욕","기품"],["설아린","종남",null,"1대제자","여","4","냉정·승부","단정"],["은비주","점창",null,"1대제자","여","4","호전·쾌활","도발"],["주연화","아미",null,"3대제자","여","3","교활·가식","명랑"],["해비설","해남",null,"2대제자","여","3","자유·순수","쾌활"],["하미주","청성",null,"2대제자","여","3","영리·장난","도발"],["홍소월","개방",null,"2대제자","여","4","나태·능글","귀찮어톤"],["진소운","무당",null,"1대제자","여","4","까칠","가시체"],["계설아","곤륜",null,"2대제자","여","4","과묵","몽환"],["남궁연","남궁",null,"소가주","여","4","오만·패도","위압"],["당소소","당가",null,"막내","여","3","요염·집착","유혹"],["팽여란","팽가",null,"장녀","여","4","호탕·의리","호쾌"],["제갈희","제갈",null,"군사녀","여","3","냉혈·완벽","존대"],["모용비","모용",null,"소가주","여","4","허영·도도","규수"],["주혜령","무림맹",null,"맹주","여","7","권모·오만","고압"],["설연화","북해",null,"소궁주","여","4","냉혹·폐쇄","단답"],["표야란","남만",null,"소궁주","여","4","야성·포악","거침"],["맹호란","녹림",null,"총채주","여","6","잔혹·호쾌","사자후"],["수령","수로채",null,"부채주","여","6","능글·탐욕","하오"],["설미향","하오문",null,"문주","여","6","치밀·불명","애교"],["무영","살막",null,"천살","여","6","무감정","단답"],["천희령","신교",null,"천마","여","8","오만·패도","군주"],["청명","탑",null,"관리자","여","?","초연","고풍체"]]},
+{"n":3,"kind":"기계계","name":"네온 아크","hanja":"機械界","en":"Neon Ark",
+"desc":"메가코퍼레이션이 통치하는 사이버펑크, 기계화 인공지능이 발달함. 기업과 언더시티, 저항세력 간의 시가전이 주무대",
+"factions":[["아크 코퍼레이션","중립","아크 코퍼레이션"],["프리넷","친인류","프리넷"],["메카니카 연구국","중립","메카니카"],["제로섹터","적대","제로섹터"]],
+"groups":[
+{"t":"아크폴리스","e":[["아크폴리스","3층 최대 도시. 상층 아콜로지·하층 슬럼 구조"],["제로타워","기업 본사·상류층 중심지"],["언더시티","불법 의체·해커·갱단·암시장 밀집"]]},
+{"t":"아크 코퍼레이션","e":[["아크 코퍼레이션","행정·통신·에너지·치안 장악"],["아크 시큐리티","강화병·드론·마도 화기 사설군"],["아크넷","도시 전역의 신원·금융·정보를 관리하는 통합망"],["이브","도시 운영 최상위 AI"]]},
+{"t":"4대 기업","e":[["헬릭스","유전자·생체 의체"],["볼트","전투 의체·병기"],["오르비스","AI·사이버 브레인"],["에테르웍스","마도 회로·성유물 공학"]]},
+{"t":"프리넷","e":[["프리넷","해커·탈주 연구원·시민군의 반기업 연합"],["블랙캣","기업 기밀 탈취 전문 해커 조직"],["레드폭스","기업 시설 습격·포로 구출 담당 무장 조직"],["세이프하우스","언더시티 곳곳 존재하는 프리넷 비밀 거점"]]},
+{"t":"메카니카","e":[["메카니카","동부 독립 연구 도시"],["기계원로회","과학자 통치 기구"],["프로메테우스","AI·의체 최고 연구소"]]},
+{"t":"제로섹터","e":[["제로섹터","AI 폭주 폐쇄 구역"],["오메가코어","중심부의 정체불명 초거대 연산핵"],["로스트 AI","자아를 획득한 변칙 인공지능"]]},
+{"t":"암흑 세력","e":[["크롬독스","최대 갱단"],["나이트마켓","금지 기술 암시장"],["데드링크","기억·정보 탈취 전문 사이버 범죄 조직"]]},
+{"t":"지역","e":[["글래스베이","교역항"],["아이언벨트","공업 지대"],["데이터해","가상 전장"],["블랙레인","기계 마수 황무지"],["트랜센드 게이트","4층 관문"]]}
+],
+"gate":["트랜센드 게이트","4층 관문"],
+"chars":[["아리아","아크코퍼","은발청안","CEO","여","6","냉철·완벽","정중체"],["세라","아크시큐리티","흑발적안","사령관","여","6","강압·충성","군인체"],["이브","아크넷","백발금안","최상위AI","여","?","무감정·분석","기계체"],["릴리스","헬릭스","적발녹안","연구총괄","여","5","광기·집착","나긋체"],["브리짓","볼트","금발회안","병기개발장","여","5","호전·자신감","거친체"],["노아","오르비스","청발자안","수석AI연구원","여","5","지적·냉소","건조체"],["엘라","에테르웍스","백발벽안","공학총괄","여","5","집중·무심","단정체"],["미라","프리넷","흑발청안","대표","여","5","이상주의·담대","직설체"],["루미","블랙캣","은발자안","수석해커","여","4","장난·천재","도발체"],["레나","레드폭스","적발금안","대장","여","5","과격·의리","호쾌체"],["오필리아","메카니카","백발적안","원로의장","여","6","냉정·합리","격식체"],["클로에","프로메테우스","금발청안","소장","여","5","호기심·집요","연구체"],["제로","제로섹터","흑발백안","로스트AI","여","6","허무·불명","단답체"],["베라","크롬독스","갈발적안","보스","여","5","잔혹·능글","비꼼체"],["네온","나이트마켓","보라발금안","상인왕","여","5","탐욕·교활","상인체"],["아스트","만상탑","백발청금안","3층관리자","여","?","교활·관조","기계존대"]]},
+{"n":4,"kind":"혈야계","name":"녹턴","hanja":"血夜界","en":"Nocturne",
+"desc":"영원한 밤이 계속되는 뱀파이어들의 고딕 도시. 진조와 귀족 흡혈귀들이 파벌을 형성하고 통치하는 세계",
+"factions":[["적월왕정","중립","적월왕정"],["십이혈가","중립","십이혈가"],["은십자기사단","친인류","은십자기사단"],["검은성배교단","적대","검은성배교단"]],
+"groups":[
+{"t":"적월왕정","e":[["녹스발렌","중앙 왕도. 혈왕궁·귀족구 밀집"],["카르밀라 왕가","최초 진조 혈통의 왕가"],["혈왕","왕정 군주. 십이혈가 분쟁 중재·혈세 관리"],["적월기사단","왕가 직속 정예 혈기사단"]]},
+{"t":"십이혈가","e":[["발토르","군사"],["드라셀","혈마법"],["로제니아","사교·정보"],["벨몬트","금융·혈액 유통"],["녹티스","암살·첩보"],["에르제베트","의학"],["바토리","고문·심문"],["루시엔","외교·협상"],["모르가나","마도공학·성유물"],["라크루아","법률·재판"],["세르반테","영지 농업·인간 관리"],["발렌시아","예술·연회·문화"]]},
+{"t":"은십자기사단","e":[["아르젠트","서부 인간 자치 도시"],["은십자기사단","인간·온건 혈족 연합. 민간 보호·괴물 토벌"],["성은성당","신성술·퇴마·치유의 중심"]]},
+{"t":"검은성배교단","e":[["카타콤","지하 묘지망·교단 거점"],["검은성배교단","피를 통한 신격화·악신 부활 추구"]]},
+{"t":"지역","e":[["블러드레이크","마력 호수"],["회색 황야","야생 혈족·마수 지대"],["장미 묘원","귀족 묘역"],["월식성","5층 관문"]]}
+],
+"gate":["월식성","5층 관문"],
+"chars":[["카밀라","카르밀라","백발적안","혈왕","여","8","자신감·교만","꼬맹이체"],["베아트","발토르","백발적안","가주","여","6","호전·충성","군인체"],["엘리제","드라셀","백발적안","가주","여","6","광기·집착","속삭임체"],["로제","로제니아","백발적안","가주","여","5","우아·교활","사교체"],["벨라","벨몬트","백발적안","가주","여","5","탐욕·계산","상냥체"],["닉스","녹티스","백발적안","가주","여","6","무감정·치밀","단답체"],["에르제","에르제베트","백발적안","가주","여","5","지적·잔혹","나긋체"],["아델라","은십자","은발청안","단장","여","6","강직·헌신","격식체"],["모르나","검은성배","흑발자안","대사제","여","6","광신·냉정","설교체"],["피나","백은성당","핑발금안","성녀","여","6","자애·단호","존대"],["루나","만상탑","백발금안","4층관리자","여","?","멸시·잔혹","무시체"]]},
+{"n":5,"kind":"수해계","name":"실바디아","hanja":"樹海界","en":"Sylvadia",
+"desc":"하늘을 뚫을 듯한 거대한 세계수들을 중심으로 엘프, 수인, 정령, 용족 등 이종족들이 영역을 나눈 원시림 세계",
+"factions":[["세계수 동맹","친인류","세계수 동맹"],["수왕연맹","중립","수왕연맹"],["고룡의회","중립","고룡의회"],["포식림","적대","포식림"]],
+"groups":[
+{"t":"세계수 동맹","e":[["아르보리아","세계수 「에르실」 아래 엘프 수도"],["하이엘프 평의회","엘프·정령족 최고 의회"],["은엽기사단","세계수 수호 정예"],["에메랄드 성소","정령·치유·자연 마법 중심"]]},
+{"t":"수왕연맹","e":[["라그나","대초원 중앙 연맹 도시"],["백호","전투"],["은랑","추적"],["홍호","정찰·교역"],["우르사","중장 전투"],["수왕","부족장 회의가 선출한 최고 전사"]]},
+{"t":"고룡의회","e":[["드라코니아","북부 용족 영역"],["천공의 둥지","고룡 회합지"],["고룡의회","수천 년 고룡들의 중립 세력"],["용혈족","용의 피를 이은 인간형 종족. 용족의 사절·기사"]]},
+{"t":"포식림","e":[["네메시스 수림","남부 타락 대삼림"],["","타락 정령·변이 마수·고대 마수가 서식"],["수해군주","포식림 심층을 지배하는 고대 마수의 총칭"],["","포식림은 에르실의 뿌리를 침식하며 북상 중"]]},
+{"t":"지역","e":[["에르실","중앙 세계수"],["요정호","정령 성역"],["용맥 산맥","고룡·희귀 광물의 북부 금역"],["황금 초원","수인 생활권"],["녹월제단","6층 「네크로폴리스」 관문"]]}
+],
+"gate":["녹월제단","6층 「네크로폴리스」 관문"],
+"chars":[["엘리시아","세계수동맹","은발녹안","대현자","여","7","온화·현명","성숙체"],["리아나","에메랄드성소","백발벽안","성녀","여","6","자애·고요","존대"],["카야","백호족","백발금안","족장","여","6","호전·당당","호쾌체"],["나랑","은랑족","은발황안","추적대장","여","6","냉정·민첩","단답체"],["미아","홍호족","적발녹안","상단주","여","5","영리·장난","능글체"],["브루나","우르사족","갈발적안","족장","여","6","호탕·의리","큰말투"],["아스테라","고룡의회","백발금안","고룡","여","8","초연·오만","고풍체"],["레이","용혈족","흑발적안","용기사","여","6","과묵·충성","단정체"],["네메아","포식림","녹발자안","수해군주","여","8","야성·잔혹","속삭임체"],["실피아","만상탑","백발녹안","5층관리자","여","?","호기심·변덕·장난","느긋체"]]},
+{"n":6,"kind":"명계","name":"네크로폴리스","hanja":"冥界","en":"Necropolis",
+"desc":"죽은 문명의 잿빛 도시와 영혼의 강이 흐르는 밤의 세계. 망자의 왕국, 언데드 사령술사, 성단이 영혼과 유산을 쟁탈함",
+"factions":[["명왕성","중립","명왕성"],["진혼성당","친인류","진혼성당"],["백골학회","중립","백골학회"],["망각군단","적대","망각군단"]],
+"groups":[
+{"t":"명왕성","e":[["에레보스","스틱스강 기슭의 명계 최대 왕도"],["명왕성","이성 있는 언데드·망자 귀족의 국가"],["명왕","망자의 법·영혼 거래를 관리하는 군주"],["칠흑귀족원","고위 망자 귀족의 의회"],["흑기사단","왕가 직속 정예군"]]},
+{"t":"진혼성당","e":[["레퀴엠","서부 성역 도시"],["진혼성당","안식·윤회를 수호하는 장례 사제 조직"],["진혼기사단","악령·폭주 언데드 토벌"]]},
+{"t":"백골학회","e":[["모르투스","동부 지하 학술 도시"],["백골학회","영혼·기억·사체·윤회 연구"],["영혼공방","혼석·사령 병기 제작"]]},
+{"t":"망각군단","e":[["망각황야","남부 죽음의 대지"],["망각군단","자아 없는 망자·타락 사령술사 대군"],["망각왕","군단 최심부의 정체불명 지배자"],["혼식자","영혼·기억을 흡수하는 괴물"]]},
+{"t":"지역","e":[["스틱스","영혼의 강"],["통곡 평원","망령 전장"],["기억 묘지","기억 결정 금역"],["황혼계단","7층 관문"],["망자의 문","신규 망자가 도달하는 입구. 영혼의 신원과 생전 기억을 판별함·윤회 여부."]]}
+],
+"gate":["황혼계단","7층 관문"],
+"chars":[["에레시아","명왕성","백발적안","명왕","여","8","냉엄·위엄","군주체"],["모르가","칠흑귀족원","흑발자안","의장","여","6","교활·오만","귀족체"],["벨카","흑기사단","은발적안","단장","여","6","과묵·충성","군인체"],["세레인","진혼성당","금발청안","대장례사제","여","7","자애·단호","성직체"],["리아","진혼기사단","백발벽안","단장","여","7","강직·헌신","격식체"],["네크라","백골학회","흑발녹안","원로의장","여","6","냉철·광기","학자체"],["미리엘","영혼공방","은발자안","공방주","여","6","집요·호기심","나긋체"],["아르마","망각군단","회발적안","군단장","여","7","잔혹·허무","저음체"],["니힐라","망각황야","흑발백안","혼식자여왕","여","8","공허·포식적","속삭임체"],["카미","만상탑","회발금안","6층관리자","여","?","음침·철학적·냉소","느린문답체"]]},
+{"n":7,"kind":"마계","name":"판데모니움","hanja":"魔界","en":"Pandemonium",
+"desc":"압도적인 무력을 지닌 마족의 군주국과 성채 도시가 패권을 겨루는 혼돈의 세계. 맹세와 힘만이 절대적인 법",
+"factions":[["철혈마국","중립","철혈마국"],["아바돈 성채연합","친인류","아바돈 성채연합"],["칠죄군","적대","칠죄군"],["무저갱","적대","무저갱"]],
+"groups":[
+{"t":"철혈마국","e":[["바르카디아","중앙 수도"],["철혈마국","힘·계약을 중시하는 최대 마족국"],["마황","최강의 군주"],["사대마공","사방 영지·독자 군단 보유"],["철혈군단","마황 직속 정예군"]]},
+{"t":"아바돈 성채연합","e":[["아바돈","동부 요새 도시"],["성채연합","외신·칠죄군 적대 군벌 연합"],["흑각기사단","오염체·마수 토벌 정예"],["","인류와 제한적 휴전·교역"]]},
+{"t":"칠죄군","e":[["칠죄군","일곱 죄악 대군주의 정복 세력"],["대군주","각자 군단·권능 보유"]]},
+{"t":"무저갱","e":[["아비스","마계 최심부 대균열"],["무저갱","외신 오염 금역"],["심연마수","외신에 변질된 괴물"],["낙인자","심연 힘을 받은 타락 마족"]]},
+{"t":"인류 전진기지","e":[["아르마게돈","동북부 IHF 최대 기지"],["","각국 길드·군 공동 주둔"],["","8층 공략과 국가 암투의 최전선"]]},
+{"t":"지역","e":[["홍련 평원","중앙 전장"],["흑요 산맥","마계 광물 산지"],["망자의 사막","고대 유적 금역"],["천마문","8층 「아스트라」 관문"]]}
+],
+"gate":["천마문","8층 「아스트라」 관문"],
+"status":"인류와 마족 세력 간 전선이 끊임없이 변동 중임",
+"chars":[["벨제라","철혈마국","흑적","마황","여","8","패도·냉혹","군주체"],["세라크","흑각기사단","은흑","단장","여","7","냉철·헌신","군인체"],["아스타","아바돈","백금","연합장","여","7","호쾌·실리","거친"],["루시엘","칠죄군","금적","오만대군주","여","8","오만·완벽","고압"],["이라","칠죄군","적금","분노대군주","여","8","격정·호전","폭언"],["마몬","칠죄군","흑금","탐욕대군주","여","8","탐욕·계산","상인체"],["아스모","칠죄군","자적","색욕대군주","여","8","요염·교활","유혹"],["레비아","칠죄군","청녹","질투대군주","여","8","집착·시기","비꼼"],["벨페라","칠죄군","갈자","나태대군주","여","8","무기력·냉소","나른"],["베엘라","칠죄군","백적","폭식대군주","여","8","탐식·잔혹","해맑은"],["노크티아","만상탑","흑금","7층관리자","여","?","호전·유쾌","도발"]]},
+{"n":8,"kind":"성계","name":"아스트라","hanja":"星界","en":"Astra",
+"desc":"붕괴 세계의 파편과 부유 대륙들이 우주의 별바다에 흩어진 세계. 고대 항행 문명의 유적과 성좌들의 직접적 대리 세력 잔존",
+"factions":[["성항연맹","친인류","성항연맹"],["별의회","중립","별의회"],["사도성단","중립","사도성단"],["공허함대","적대","공허함대"]],
+"groups":[
+{"t":"성항연맹","e":[["아스트라폴리스","거대 부유 대륙의 최대 항구 도시"],["성항연맹","부유 도시·항행 종족·상단의 최대 연합"],["성해의장","연맹 최고 대표·도시 이해 조율"],["은하함대","성해 항로·상선·도시 수호·함선군"],["성로","별과 대륙을 잇는 마력 항로"]]},
+{"t":"별의회","e":[["오르테라","고대 항행 문명의 마지막 성채"],["별의회","칠대 별가문의 최고 의회"],["성도기사단","별빛·중력·공간 권능 사용"],["천문기록고","탑·성좌·9층 고대 기록 보관"]]},
+{"t":"사도성단","e":[["성좌궁","성좌 권능이 내려오는 부유 성역"],["사도성단","화신·사도들의 연합"],["대사도","성좌 권능 일부를 행사"],["성흔기사","성좌 계약 정예 전투원"]]},
+{"t":"공허함대","e":[["녹턴함대","성해 외곽의 검은 함대"],["공허함대","유적·성유물 약탈 무법 세력"],["공허제독","함대의 정체불명 지배자"]]},
+{"t":"지역","e":[["성운해","최대 항로"],["낙성지대","세계 파편 위험 구역"],["천공묘지","고대 함선 유적"],["무중력 심연","공간 붕괴 금역"],["천상의 문","9층 관문"]]}
+],
+"gate":["천상의 문","9층 관문"],
+"chars":[["아스티아","성항연맹","은발청안","의장","여","8","냉철·포용","격식체"],["세라핀","은하함대","백발금안","사령관","여","8","과감·충성","군인체"],["오르테라","별의회","청발자안","의장","여","8","현명·권위","고풍체"],["벨리나","성도기사단","금발벽안","단장","여","8","강직·신념","단정체"],["루미아","기록고","은발회안","관장","여","8","지적·집요","학자체"],["아우라","사도성단","백발금안","대사도","여","8","초연·신비","신탁체"],["레티아","성흔단","적발금안","기사장","여","8","호전·충직","직설체"],["녹티스","공허함대","흑발적안","공허제독","여","8","냉혹·탐욕","위압체"],["미라주","녹턴함대","자발청안","함장","여","8","교활·변덕","능글체"],["아스트레아","만상탑","백발성안","8층관리자","여","?","몽환·수수께끼","시어체"]]},
+{"n":9,"kind":"천상","name":"엘리시온","hanja":"天上","en":"Elysion",
+"desc":"성좌들의 신역이자 탑의 코어가 존재한다고 알려진 종착지. 하계의 질서를 관장하는 초월적 권좌들이 모여 있음",
+"factions":[],"groups":[],"gate":null,"chars":[]}
+]
+}
+</script>
+
+<script>
+{
+'use strict';
+const H = document.documentElement;
+H.classList.add('js', 'introing', 'lock');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const f1 = v => Math.round(v * 10) / 10;
+const rnd = seed => { let s = seed % 2147483647; if (s <= 0) s += 2147483646; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+const norm = s => String(s).replace(/\s/g, '');
+const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const D = JSON.parse($('#data').textContent);
+const IMG = n => 'https://raw.githubusercontent.com/ipip113/img/refs/heads/main/MM/' + encodeURIComponent(n) + '/1.webp';
+const RANK = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS', 'EX'];
+const ACC = ['#e2b85c', '#ef5b42', '#34e7ff', '#ff3248', '#4be391', '#9fe3dc', '#ff6a2b', '#8fb6ff', '#ffe7a8'];
+const GATE = [['빨강', '#e5322d'], ['주황', '#f08a24'], ['노랑', '#f2cf2b'], ['초록', '#3fae4a'], ['파랑', '#2f6fe0'], ['남색', '#283593'], ['보라', '#7b3fbf'], ['블랙', '#0b0b0c']];
+const STANCE = { '친인류': 'pro', '중립': 'neu', '적대': 'hos' };
+const EN = { '스트라이커': 'Striker', '레인저': 'Ranger', '캐스터': 'Caster', '서포터': 'Supporter', '가디언': 'Guardian', '스페셜리스트': 'Specialist' };
+const ICON = {
+  '스트라이커': '<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4 6-2 19h-4l-2-19z"/><path d="M11 28h18M20 28v7"/><circle cx="20" cy="36.5" r="1.8"/></svg>',
+  '레인저': '<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="4.5"/><path d="M20 2v9M20 29v9M2 20h9M29 20h9"/></svg>',
+  '캐스터': '<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="9.5"/><path d="M20 4l13.9 24H6.1zM20 36L6.1 12h27.8z"/></svg>',
+  '서포터': '<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 11v18M11 20h18"/><path d="M20 1v3M20 36v3M1 20h3M36 20h3"/></svg>',
+  '가디언': '<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14 5v10c0 9.5-6 15.5-14 19C12 33.5 6 27.5 6 18V8z"/><path d="M20 9v23M11 16h18"/></svg>',
+  '스페셜리스트': '<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke-dasharray="3 4"/><path d="M13 9h14M13 31h14M14 9c0 7 12 8 12 22M26 9c0 7-12 8-12 22"/></svg>'
+};
+const TOWER_GLYPH = '<svg viewBox="0 0 20 32" aria-hidden="true"><path d="M10 1l1.5 6h-3zM7 8h6l.6 5H6.4zM6 14h8l.8 6H5.2zM5 21h10l1 7H4zM2 29h16v2H2z" fill="currentColor"/></svg>';
+const ARW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 6l6 6-6 6"/></svg>';
+
+/* ---------- data ---------- */
+const MODERN = D.modern.map((r, i) => ({ id: 'm' + i, world: 'modern', name: r[0], aff: r[1], look: r[2].split('+').join(' + '), cls: r[3], sex: r[4], lv: r[5], traits: r[6].split('+'), ability: r[7], speech: r[8], star: r[9] }));
+const FLOORS = D.floors.map(f => Object.assign({}, f, {
+  chars: (f.chars || []).map((r, i) => {
+    let look = r[2];
+    if (look && look.length === 2) look = look[0] + '발' + look[1] + '안';
+    return { id: 'f' + f.n + '-' + i, world: 'tower', floor: f.n, name: r[0], aff: r[1], look: look, title: r[3].replace(/^(\d층)관리자$/, '$1 관리자'), sex: r[4], lv: r[5], traits: r[6].split('·'), speech: r[7], admin: r[1] === '만상탑' || r[1] === '탑' };
+  })
+}));
+const LISTS = { modern: MODERN };
+FLOORS.forEach(f => { LISTS['f' + f.n] = f.chars; });
+const rankOf = lv => lv === '?' ? '?' : RANK[+lv];
+const josaRo = w => { const c = w.charCodeAt(w.length - 1) - 0xAC00; if (c < 0 || c > 11171) return w + '로'; const j = c % 28; return w + (j === 0 || j === 8 ? '로' : '으로'); };
+
+/* ---------- svg helpers ---------- */
+const X0 = -1600, X1 = 3600;
+const stops = a => a.map(s => `<stop offset="${s[0]}" stop-color="${s[1]}"${s[2] != null ? ` stop-opacity="${s[2]}"` : ''}/>`).join('');
+const grad = (id, a, horiz) => `<linearGradient id="${id}" x1="0" y1="0" x2="${horiz ? 1 : 0}" y2="${horiz ? 0 : 1}">${stops(a)}</linearGradient>`;
+const vgrad = (id, a, y1, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${y1}" x2="0" y2="${y2}">${stops(a)}</linearGradient>`;
+const rgrad = (id, c, a0 = 1, a1 = 0) => `<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${a0}"/><stop offset="1" stop-color="${c}" stop-opacity="${a1}"/></radialGradient>`;
+const sky = (id, sh) => `<rect x="${X0}" y="-600" width="${X1 - X0}" height="${sh + 1200}" fill="url(#${id})"/>`;
+const rp = a => a.map(([x, y, w, h]) => `M${f1(x)} ${f1(y)}h${f1(w)}v${f1(h)}h${f1(-w)}Z`).join('');
+function ridge(r, y, amp, sh, step = 24) { const a = r() * 6.28, b = r() * 6.28, c = r() * 6.28, fa = .0019 + r() * .0012, fb = .0052 + r() * .0024, fc = .012 + r() * .006; let d = `M${X0} ${sh + 60}`; for (let x = X0; x <= X1; x += step) { const v = Math.sin(x * fa + a) * .55 + Math.sin(x * fb + b) * .3 + Math.sin(x * fc + c) * .15; d += `L${x} ${f1(y - amp * (v * .5 + .5))}`; } return d + `L${X1} ${sh + 60}Z`; }
+function spikes(r, y, hmin, hmax, wmin, wmax, sh) { let x = X0, d = `M${X0} ${sh + 60}L${X0} ${y}`; while (x < X1) { const w = wmin + r() * (wmax - wmin), h = hmin + r() * (hmax - hmin), m = x + w * (.3 + r() * .4); d += `L${f1(m)} ${f1(y - h)}L${f1(x + w)} ${f1(y - r() * hmin * .5)}`; x += w; } return d + `L${f1(x)} ${sh + 60}Z`; }
+function inkPeaks(r, y, hmin, hmax, wmin, wmax, sh) { let x = X0, d = `M${X0} ${sh + 60}L${X0} ${y}`; while (x < X1) { const w = wmin + r() * (wmax - wmin), h = hmin + r() * (hmax - hmin), m = x + w * (.38 + r() * .24), e = y - r() * 18; d += `C${f1(x + w * .18)} ${f1(y - h * .25)} ${f1(m - w * .14)} ${f1(y - h * .92)} ${f1(m)} ${f1(y - h)}C${f1(m + w * .12)} ${f1(y - h * .9)} ${f1(x + w * .84)} ${f1(y - h * .22)} ${f1(x + w)} ${f1(e)}`; x += w; } return d + `L${f1(x)} ${sh + 60}Z`; }
+function blocks(r, base, hmin, hmax, wmin, wmax, gap = 0) { const a = []; let x = X0; while (x < X1) { const w = wmin + r() * (wmax - wmin), h = (hmin + r() * (hmax - hmin)) * (r() < .1 ? 1.5 : 1); a.push([x, base - h, w, h + 700]); x += w + gap * r(); } return a; }
+function starfield(r, n, ymax, tw = .12) { let s = ''; for (let i = 0; i < n; i++) { const x = X0 + r() * (X1 - X0), y = r() * ymax, big = r() < .06, rad = big ? 1.3 + r() * 1.1 : .35 + r() * .85; s += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rad)}" opacity="${f1(.2 + r() * .8)}"${r() < tw ? ` class="tw" style="animation-delay:-${f1(r() * 6)}s"` : ''}/>`; } return `<g fill="#fff">${s}</g>`; }
+function fogs(r, n, y, ry, id, op, x0 = X0, x1 = X1) { let s = ''; for (let i = 0; i < n; i++) s += `<ellipse cx="${f1(x0 + r() * (x1 - x0))}" cy="${f1(y + (r() - .5) * ry * 1.2)}" rx="${f1(200 + r() * 380)}" ry="${f1(ry * (.55 + r() * .6))}" fill="url(#${id})" opacity="${f1(op * (.45 + r() * .55))}"/>`; return s; }
+function winPat(p, a, b) { return `<pattern id="${p}1" width="9" height="13" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="${a}"/></pattern><pattern id="${p}2" width="12" height="15" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="3" height="5" fill="${b}"/><rect x="8" y="9" width="2" height="3" fill="${a}" opacity=".7"/></pattern>`; }
+function lit(r, a, p, op) { const x = a.filter(() => r() < .45), y = a.filter(() => r() < .3); return `<path d="${rp(x)}" fill="url(#${p}1)" opacity="${op}"/><path d="${rp(y)}" fill="url(#${p}2)" opacity="${f1(op * .8)}"/>`; }
+function birds(r, x0, x1, y0, y1, n, col) { let d = ''; for (let i = 0; i < n; i++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), s = 4 + r() * 5; d += `M${f1(x)} ${f1(y)}q${f1(s * .5)} ${f1(-s * .6)} ${f1(s)} 0q${f1(s * .5)} ${f1(-s * .6)} ${f1(s)} 0`; } return `<path d="${d}" stroke="${col}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`; }
+
+/* ---------- the tower ---------- */
+function winShape(n, a, cx, mid, hh, hw, km) {
+  const s = Math.sin(a), co = Math.cos(a), x = cx + hw * s, yo = km * co;
+  const ww = Math.max(1.6, hw * .16 * co), h = hh * .42, y0 = mid - h / 2 + yo, x0 = x - ww / 2, R = f1;
+  switch (n) {
+    case 1: return `M${R(x0)} ${R(y0 + h)}V${R(y0 + ww / 2)}A${R(ww / 2)} ${R(ww / 2)} 0 0 1 ${R(x0 + ww)} ${R(y0 + ww / 2)}V${R(y0 + h)}Z`;
+    case 2: return `M${R(x0)} ${R(y0)}h${R(ww)}v${R(h)}h${R(-ww)}Z`;
+    case 3: return `M${R(x0)} ${R(y0)}h${R(ww)}v${R(h * .2)}h${R(-ww)}ZM${R(x0)} ${R(y0 + h * .4)}h${R(ww)}v${R(h * .2)}h${R(-ww)}ZM${R(x0)} ${R(y0 + h * .8)}h${R(ww)}v${R(h * .2)}h${R(-ww)}Z`;
+    case 4: return `M${R(x0)} ${R(y0 + h)}V${R(y0 + h * .42)}Q${R(x0)} ${R(y0 + h * .06)} ${R(x)} ${R(y0)}Q${R(x0 + ww)} ${R(y0 + h * .06)} ${R(x0 + ww)} ${R(y0 + h * .42)}V${R(y0 + h)}Z`;
+    case 5: { const rx = ww * .62, ry = Math.min(h * .32, hw * .1); return `M${R(x - rx)} ${R(mid + yo)}a${R(rx)} ${R(ry)} 0 1 0 ${R(2 * rx)} 0a${R(rx)} ${R(ry)} 0 1 0 ${R(-2 * rx)} 0Z`; }
+    case 6: return `M${R(x - ww * .2)} ${R(y0 - h * .1)}h${R(ww * .4)}v${R(h * 1.2)}h${R(-ww * .4)}Z`;
+    case 7: return `M${R(x0)} ${R(y0 + h)}L${R(x)} ${R(y0)}L${R(x0 + ww)} ${R(y0 + h)}Z`;
+    case 8: return `M${R(x)} ${R(y0)}L${R(x0 + ww)} ${R(mid + yo)}L${R(x)} ${R(y0 + h)}L${R(x0)} ${R(mid + yo)}Z`;
+    default: { const q = ww * .38; return `M${R(x - q)} ${R(mid + yo)}a${R(q)} ${R(q)} 0 1 0 ${R(2 * q)} 0a${R(q)} ${R(q)} 0 1 0 ${R(-2 * q)} 0Z`; }
+  }
+}
+function tower(o) {
+  const { px, cx, base, top, wB, wT, day } = o;
+  const HS = [112, 104, 96, 90, 84, 78, 72, 66, 60], K = (base - top) / 762;
+  const Wd = y => wT + (wB - wT) * (y - top) / (base - top);
+  const bul = (w, y) => w * (.035 + .05 * Math.min(1, Math.max(0, (base - y) / (base - top))));
+  const P = day ? {
+    body: [[0, '#5c6064'], [.2, '#878b8f'], [.42, '#a9adb0'], [.62, '#868a8e'], [.86, '#65696d'], [1, '#575b5f']],
+    ledge: [[0, '#696d71'], [.3, '#a3a7aa'], [.46, '#c4c7c9'], [.7, '#96999c'], [1, '#606468']],
+    rib: 'rgba(38,41,44,.3)', edge: 'rgba(255,255,255,.3)', mot: 'rgba(60,63,66,.55)', lan: 'rgba(60,63,66,.6)', halo9: 'rgba(255,255,255,.35)'
+  } : {
+    body: [[0, '#171a20'], [.2, '#4a505a'], [.42, '#8b929c'], [.6, '#616872'], [.85, '#242830'], [1, '#111317']],
+    ledge: [[0, '#20242a'], [.28, '#7b828c'], [.46, '#c1c7cf'], [.68, '#858c96'], [1, '#1b1e24']],
+    rib: 'rgba(0,0,0,.4)', edge: 'rgba(226,233,245,.42)', mot: 'rgba(200,210,225,.35)', lan: '#d6f3ef', halo9: 'rgba(255,240,200,.6)'
+  };
+  let defs = grad(px + 'b', P.body, 1) + grad(px + 'l', P.ledge, 1) + grad(px + 's', [[0, '#000', .45], [1, '#000', 0]]) + grad(px + 'w', [[0, '#fff', 0], [.5, '#fff', day ? .18 : .24], [1, '#fff', 0]]) + rgrad(px + 'h', '#eef3ff', .7, 0);
+  const T = []; let y = base;
+  for (let i = 0; i < 9; i++) { const yb = y, yt = y - HS[i] * K; T.push({ n: i + 1, yb, yt }); y = yt; }
+  const arc = (yy, w) => { const k = bul(w, yy); return `M${f1(cx - w / 2)} ${f1(yy)}Q${cx} ${f1(yy + 2 * k)} ${f1(cx + w / 2)} ${f1(yy)}`; };
+  let tiers = '', clip = '', mot = '', behind = '', fronts = '', labels = '';
+  T.forEach(t => {
+    const wb = Wd(t.yb) - 16, wt = Wd(t.yt) - 16, kb = bul(wb, t.yb), kt = bul(wt, t.yt);
+    const d = `M${f1(cx - wb / 2)} ${f1(t.yb)}Q${cx} ${f1(t.yb + 2 * kb)} ${f1(cx + wb / 2)} ${f1(t.yb)}L${f1(cx + wt / 2)} ${f1(t.yt)}Q${cx} ${f1(t.yt + 2 * kt)} ${f1(cx - wt / 2)} ${f1(t.yt)}Z`;
+    clip += `<path d="${d}"/>`;
+    const fl = FLOORS[t.n - 1], mid = (t.yb + t.yt) / 2, hh = t.yb - t.yt, hw = (Wd(mid) - 16) / 2, km = bul(hw * 2, mid);
+    const c = t.n <= 3 ? 7 : t.n <= 6 ? 6 : 5, step = 124 / (c - 1);
+    let ribs = '';
+    for (let j = 0; j <= c; j++) { const a = (-62 - step / 2 + j * step) * Math.PI / 180, s = Math.sin(a), co = Math.cos(a); ribs += `M${f1(cx + wb / 2 * s)} ${f1(t.yb + kb * co)}L${f1(cx + wt / 2 * s)} ${f1(t.yt + kt * co)}`; }
+    let win = '';
+    for (let j = 0; j < c; j++) win += winShape(t.n, (-62 + j * step) * Math.PI / 180, cx, mid, hh, hw, km);
+    let g = `<g class="tier" data-f="${t.n}" style="--fa:${ACC[t.n - 1]}"${o.inter ? ` tabindex="0" role="link" aria-label="${t.n}층 ${fl.kind} ${fl.name}"` : ''}>`;
+    g += `<path d="${d}" fill="url(#${px}b)"/><path d="${ribs}${arc(t.yb - 7 * K, wb - 2)}${arc(t.yt + 7 * K, wt - 1)}" stroke="${P.rib}" stroke-width="1.3" fill="none"/>`;
+    g += `<path class="win" d="${win}"/>`;
+    if (o.inter) g += `<path class="tg" d="${d}"/>`;
+    if (o.labels) { const ex = cx + hw + 24, lx = cx + wB / 2 + 56; labels += `<g class="tlab" data-f="${t.n}" style="--fa:${ACC[t.n - 1]}"><rect x="${f1(ex)}" y="${f1(mid - 22)}" width="${f1(lx + 250 - ex)}" height="44" fill="transparent"/><path class="tl-line" d="M${f1(ex)} ${f1(mid)}H${f1(lx)}"/><text class="tl-n" x="${f1(lx + 14)}" y="${f1(mid + 10)}">${t.n}</text><text class="tl-t" x="${f1(lx + 52)}" y="${f1(mid + 8)}">${fl.kind} ${fl.name}</text></g>`; }
+    tiers += g + '</g>';
+  });
+  const ledge = (yy, w, h) => { const y1 = yy - h * .6, y2 = yy + h * .4, k1 = bul(w - 3, y1), k2 = bul(w, y2); return `<path d="M${f1(cx - (w - 3) / 2)} ${f1(y1)}Q${cx} ${f1(y1 + 2 * k1)} ${f1(cx + (w - 3) / 2)} ${f1(y1)}L${f1(cx + w / 2)} ${f1(y2)}Q${cx} ${f1(y2 + 2 * k2)} ${f1(cx - w / 2)} ${f1(y2)}Z" fill="url(#${px}l)"/><path d="M${f1(cx - w / 2)} ${f1(y2)}Q${cx} ${f1(y2 + 2 * k2)} ${f1(cx + w / 2)} ${f1(y2)}" stroke="${P.edge}" stroke-width="1.1" fill="none"/>`; };
+  const shade = (yy, w) => { const k = bul(w, yy), h = 14 * K; return `<path d="M${f1(cx - w / 2)} ${f1(yy)}Q${cx} ${f1(yy + 2 * k)} ${f1(cx + w / 2)} ${f1(yy)}L${f1(cx + w / 2)} ${f1(yy + h)}Q${cx} ${f1(yy + h + 2 * k)} ${f1(cx - w / 2)} ${f1(yy + h)}Z" fill="url(#${px}s)"/>`; };
+  let ledges = '';
+  T.forEach(t => { const w = Wd(t.yt); ledges += shade(t.yt + 5 * K, w - 16) + ledge(t.yt, w + 8, 12 * K); });
+  ledges += ledge(base + 6 * K, Wd(base) + 40, 22 * K) + ledge(base + 24 * K, Wd(base) + 100, 16 * K);
+  /* motifs: each tier hints at its world */
+  { const t = T[0], w = Wd(t.yt) + 8, y1 = t.yt - 12 * K * .6; let d = ''; for (let j = 0; j < 13; j++) { const a = (-70 + j * 140 / 12) * Math.PI / 180, x = cx + w / 2 * Math.sin(a), k = bul(w, y1) * Math.cos(a), mw = Math.max(1.5, 7 * K * Math.cos(a)); d += `M${f1(x - mw / 2)} ${f1(y1 + k)}h${f1(mw)}v${f1(-7 * K)}h${f1(-mw)}Z`; } mot += `<path d="${d}" fill="url(#${px}l)"/>`; }
+  { const t = T[1], w = Wd(t.yt) + 8, y2 = t.yt + 12 * K * .4, xl = cx - w / 2, xr = cx + w / 2, e = 26 * K; mot += `<path d="M${f1(xl + 4)} ${f1(y2 - 4 * K)}Q${f1(xl - e * .4)} ${f1(y2)} ${f1(xl - e)} ${f1(y2 - e * .7)}Q${f1(xl - e * .35)} ${f1(y2 - e * .12)} ${f1(xl + 6)} ${f1(y2 - 11 * K)}ZM${f1(xr - 4)} ${f1(y2 - 4 * K)}Q${f1(xr + e * .4)} ${f1(y2)} ${f1(xr + e)} ${f1(y2 - e * .7)}Q${f1(xr + e * .35)} ${f1(y2 - e * .12)} ${f1(xr - 6)} ${f1(y2 - 11 * K)}Z" fill="url(#${px}l)"/>`; }
+  { const t = T[3], w = Wd(t.yt) + 8, y1 = t.yt - 12 * K * .6; let d = ''; [-58, -30, 0, 30, 58].forEach(deg => { const a = deg * Math.PI / 180, x = cx + w / 2 * Math.sin(a), b = y1 + bul(w, y1) * Math.cos(a), q = 4 * K * Math.cos(a) + 1; d += `M${f1(x - q)} ${f1(b)}L${f1(x)} ${f1(b - 22 * K)}L${f1(x + q)} ${f1(b)}Z`; }); mot += `<path d="${d}" fill="url(#${px}l)"/>`; }
+  { const t = T[4], wb = Wd(t.yb) - 16; let d = ''; [-.55, -.1, .35].forEach(s0 => { let x = cx + wb / 2 * s0, yy = t.yb; d += `M${f1(x)} ${f1(yy)}`; for (let k2 = 1; k2 <= 4; k2++) { const ny = t.yb - (t.yb - t.yt) * k2 / 4, sg = k2 % 2 ? 1 : -1; d += `Q${f1(x + sg * 14 * K)} ${f1((yy + ny) / 2)} ${f1(x + sg * 4 * K)} ${f1(ny)}`; yy = ny; x += sg * 4 * K; } }); mot += `<path d="${d}" stroke="${P.mot}" stroke-width="${f1(1.6 * K)}" fill="none" stroke-linecap="round"/>`; }
+  { const t = T[5], w = Wd(t.yt) - 16, yy = t.yt + 16 * K; [-50, -25, 0, 25, 50].forEach(deg => { const a = deg * Math.PI / 180, x = cx + w / 2 * Math.sin(a), k = bul(w, yy) * Math.cos(a); mot += `<path d="M${f1(x)} ${f1(yy + k - 10 * K)}V${f1(yy + k - 3 * K)}" stroke="${P.mot}" stroke-width="1"/><circle cx="${f1(x)}" cy="${f1(yy + k)}" r="${f1(3.2 * K * Math.cos(a) + .8)}" fill="${P.lan}" opacity=".8"/>`; }); }
+  { const t = T[6], w = Wd(t.yt) + 8, y1 = t.yt - 12 * K * .6; let d = ''; [-75, -50, -25, 0, 25, 50, 75].forEach(deg => { const a = deg * Math.PI / 180, x = cx + w / 2 * Math.sin(a), b = y1 + bul(w, y1) * Math.cos(a), q = 3.5 * K * Math.cos(a) + 1, h = (deg === 0 ? 26 : 16) * K, lean = Math.sin(a) * 10 * K; d += `M${f1(x - q)} ${f1(b)}L${f1(x + lean)} ${f1(b - h)}L${f1(x + q)} ${f1(b)}Z`; }); mot += `<path d="${d}" fill="url(#${px}l)"/>`; }
+  { const t = T[7], mid = (t.yb + t.yt) / 2, rx = Wd(mid) / 2 + 46 * K, ry = 13 * K; behind += `<path d="M${f1(cx - rx)} ${f1(mid)}A${f1(rx)} ${f1(ry)} 0 0 1 ${f1(cx + rx)} ${f1(mid)}" stroke="${P.mot}" stroke-width="${f1(2 * K)}" fill="none"/>`; fronts += `<path d="M${f1(cx - rx)} ${f1(mid)}A${f1(rx)} ${f1(ry)} 0 0 0 ${f1(cx + rx)} ${f1(mid)}" stroke="${P.mot}" stroke-width="${f1(2 * K)}" fill="none" pointer-events="none"/><circle cx="${f1(cx + rx * .62)}" cy="${f1(mid + ry * .78)}" r="${f1(3.2 * K)}" fill="${P.mot}" pointer-events="none"/>`; }
+  { const t = T[8], mid = (t.yb + t.yt) / 2; mot += `<path d="${arc(mid + 6 * K, Wd(mid) - 16)}" stroke="${P.halo9}" stroke-width="${f1(3 * K)}" fill="none"/>`; }
+  const yT = T[8].yt, sw = Wd(yT) - 16, tip = yT - 190 * K;
+  const spireD = `M${f1(cx - sw * .34)} ${f1(yT)}C${f1(cx - sw * .3)} ${f1(yT - 60 * K)} ${f1(cx - 5 * K)} ${f1(tip + 70 * K)} ${cx} ${f1(tip)}C${f1(cx + 5 * K)} ${f1(tip + 70 * K)} ${f1(cx + sw * .3)} ${f1(yT - 60 * K)} ${f1(cx + sw * .34)} ${f1(yT)}Z`;
+  clip += `<path d="${spireD}"/>`;
+  const rings = [.28, .55].map(p => { const yy = yT - (yT - tip) * p; return ledge(yy, sw * .68 * (1 - p) + 10 * K, 6 * K); }).join('') + ledge(yT, sw + 10 * K, 10 * K);
+  let haloBack = '', orb = '';
+  if (!day) {
+    const r2 = rnd(77); let rays = '';
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + r2() * .2, L = (190 + r2() * 210) * K, w = (2 + r2() * 5) * K, x2 = cx + Math.cos(a) * L, y2 = tip + Math.sin(a) * L, nx = -Math.sin(a) * w, ny = Math.cos(a) * w; rays += `M${cx} ${f1(tip)}L${f1(x2 + nx)} ${f1(y2 + ny)}L${f1(x2 - nx)} ${f1(y2 - ny)}Z`; }
+    haloBack = `<circle cx="${cx}" cy="${f1(tip)}" r="${f1(260 * K)}" fill="url(#${px}h)"/><path class="rays" style="transform-origin:${cx}px ${f1(tip)}px" d="${rays}" fill="#e8f0ff" opacity=".07"/>`;
+    orb = `<circle cx="${cx}" cy="${f1(tip)}" r="${f1(18 * K)}" fill="url(#${px}h)"/><circle cx="${cx}" cy="${f1(tip)}" r="${f1(4.5 * K)}" fill="#fff"/>`;
+  }
+  defs += `<clipPath id="${px}c">${clip}</clipPath>`;
+  const sweep = o.sweep ? `<g clip-path="url(#${px}c)" pointer-events="none"><rect class="sweep" style="--d:${f1(-(base - tip + 140))}px" x="${f1(cx - wB)}" y="${f1(base - 30)}" width="${f1(wB * 2)}" height="${f1(90 * K)}" fill="url(#${px}w)"/></g>` : '';
+  return { defs, tip, labels, back: haloBack + behind, body: `<path d="${spireD}" fill="url(#${px}b)"/>` + tiers + `<g pointer-events="none">${ledges}${rings}${mot}</g>` + sweep + orb + fronts };
+}
+
+/* ---------- scenes ---------- */
+function constellations(cx, tip) {
+  const C = [[[150, 10], [210, -30], [280, 0], [340, -50], [400, -20]], [[470, 60], [530, 30], [600, 55], [570, 120]], [[-140, -60], [-90, -95], [-30, -80]]];
+  let l = '', s = '';
+  C.forEach(pts => { l += 'M' + pts.map(([x, y]) => `${cx + x} ${f1(tip + y)}`).join('L'); pts.forEach(([x, y], i) => { s += `<circle cx="${cx + x}" cy="${f1(tip + y)}" r="${i % 2 ? 1.8 : 2.6}" class="tw" style="animation-delay:-${f1(i * .9)}s"/>`; }); });
+  return `<path d="${l}" stroke="#b9c8ff" stroke-opacity=".28" stroke-width="1" fill="none"/><g fill="#eaf0ff">${s}</g>`;
+}
+function modernScene() {
+  const SH = 1000, r = rnd(2026), tw = tower({ px: 'mt', cx: 1000, base: 905, top: -620, wB: 400, wT: 190, day: true });
+  const d = vgrad('ms', [[0, '#d9dad7'], [.62, '#cbcdca'], [1, '#b9bbb8']], 0, SH) + rgrad('msun', '#f7f8f4', .95, 0) + rgrad('mfog', '#f2f3ef', .9, 0) + vgrad('mhz', [[0, '#d7d8d5', .97], [.55, '#d2d3d0', .5], [1, '#cfd0cd', 0]], -100, 780) + rgrad('mrg', '#d0281e', .6, 0) + tw.defs;
+  let g = sky('ms', SH) + `<circle cx="1440" cy="250" r="240" fill="url(#msun)"/>`;
+  g += `<path d="${rp(blocks(r, 845, 40, 150, 26, 70, 6))}" fill="#b4b7b5"/>`;
+  g += fogs(r, 26, 720, 50, 'mfog', .7);
+  g += tw.back + tw.body;
+  g += `<rect x="${X0}" y="-120" width="${X1 - X0}" height="900" fill="url(#mhz)"/>`;
+  g += `<g><circle class="rift-glow" cx="1390" cy="196" r="130" fill="url(#mrg)"/><path d="M1384 112l10 22-7 6 14 18-9 9 11 21-12 6 8 24-15-20 8-7-14-17 9-8-12-22z" fill="#d0281e"/><path d="M1389 130l6 13-4 4 8 11-5 5 6 12-6-9 4-4-8-10 5-5z" fill="#ffd5cf"/><path d="M1440 150l7 3-4 6zM1348 238l8 2-5 7zM1424 252l6 4-7 2zM1356 140l5 5-7 1zM1452 214l5 2-3 4z" fill="#3a3d40"/></g>`;
+  g += `<g class="drift">${fogs(r, 22, 430, 46, 'mfog', .8)}</g>` + fogs(r, 18, 250, 40, 'mfog', .6);
+  g += `<path d="${rp(blocks(r, 915, 60, 230, 24, 64, 4))}" fill="#9a9e9e"/>`;
+  g += fogs(r, 26, 880, 40, 'mfog', .55);
+  g += `<path d="${rp(blocks(r, 965, 40, 190, 18, 56, 3))}" fill="#55595b"/>`;
+  g += `<path d="${rp(blocks(r, 1010, 20, 110, 30, 90, 2))}" fill="#36393b"/>`;
+  return `<defs>${d}</defs>${g}`;
+}
+function towerScene() {
+  const SH = 1100, r = rnd(909), cx = 1000;
+  const tw = tower({ px: 'tt', cx, base: 1046, top: 312, wB: 300, wT: 86, day: false, inter: true, labels: true, sweep: true });
+  const d = vgrad('tsk', [[0, '#04050a'], [.5, '#0a0d16'], [.85, '#151a26'], [1, '#1d2331']], 0, SH) + rgrad('tfog', '#9aa6bd', .55, 0) + rgrad('tgl', '#cfe0ff', .42, 0) + tw.defs + winPat('tp', '#f1d8a0', '#cfe3ff');
+  let g = sky('tsk', SH) + starfield(r, 520, 940) + constellations(cx, tw.tip);
+  const far = blocks(r, 1040, 50, 190, 18, 56, 6);
+  g += `<path d="${rp(far)}" fill="#121722"/>${lit(r, far, 'tp', .35)}`;
+  g += fogs(r, 26, 650, 46, 'tfog', .32) + fogs(r, 18, 440, 36, 'tfog', .22);
+  g += `<ellipse cx="${cx}" cy="1046" rx="430" ry="96" fill="url(#tgl)"/>`;
+  g += tw.back + tw.body;
+  g += `<g class="drift" pointer-events="none">${fogs(r, 7, 668, 40, 'tfog', .3, 300, 1700)}</g>`;
+  const near = blocks(r, 1100, 20, 120, 14, 44, 3);
+  g += `<path d="${rp(near)}" fill="#07080c"/>${lit(r, near, 'tp', .55)}` + tw.labels;
+  return `<defs>${d}</defs>${g}`;
+}
+function introTower() { const tw = tower({ px: 'it', cx: 300, base: 1040, top: 300, wB: 290, wT: 86, day: false }); return `<defs>${tw.defs}</defs>${tw.back}${tw.body}`; }
+
+function castle(cx, by) {
+  const T = [[-300, 30, 100, 46], [-240, 44, 150, 64], [-170, 36, 128, 54], [-92, 54, 206, 88], [0, 80, 272, 118], [92, 52, 196, 84], [168, 36, 138, 56], [236, 44, 164, 66], [300, 30, 108, 46]];
+  const wl = cx - 330, wr = cx + 330, wy = by - 70;
+  let body = `M${wl} ${by + 60}V${wy}`; for (let x = wl; x < wr - 1; x += 16) body += 'h8v-9h8v9'; body += `V${by + 60}Z`;
+  let rim = '', win = '', flags = '';
+  T.forEach(([dx, w, h, rh]) => { const x = cx + dx - w / 2, y = by - h; body += `M${x} ${by + 60}V${y}h${w}V${by + 60}ZM${x - 5} ${y}L${cx + dx} ${y - rh}L${x + w + 5} ${y}Z`; rim += `M${x} ${y}V${by}M${x - 5} ${y}L${cx + dx} ${y - rh}`; for (let k = 0; k < Math.floor(h / 48); k++) { const yy = y + 22 + k * 44; win += `M${cx + dx - 3} ${yy + 10}V${yy + 3}a3 3 0 0 1 6 0V${yy + 10}Z`; } flags += `M${cx + dx} ${y - rh}V${y - rh - 22}l16 5-16 5`; });
+  return `<path d="${body}" fill="#160e09"/><path d="${rim}" stroke="#f3c77a" stroke-opacity=".38" stroke-width="2" fill="none"/><path d="${win}" fill="#ffcf7a" opacity=".85"/><path d="${flags}" stroke="#2a1a10" stroke-width="2" fill="#a51f2b"/>`;
+}
+function pagoda(cx, by) {
+  let d = '', w = '', y = by;
+  for (let i = 0; i < 5; i++) { const bw = 46 - i * 6, bh = 16, rw = bw / 2 + 18, ry = y - bh; d += `M${f1(cx - bw / 2)} ${f1(y)}V${f1(ry)}H${f1(cx + bw / 2)}V${f1(y)}Z`; d += `M${f1(cx - rw)} ${f1(ry - 6)}Q${f1(cx - rw * .7)} ${f1(ry + 1)} ${f1(cx - rw * .45)} ${f1(ry)}H${f1(cx + rw * .45)}Q${f1(cx + rw * .7)} ${f1(ry + 1)} ${f1(cx + rw)} ${f1(ry - 6)}Q${f1(cx + rw * .55)} ${f1(ry - 5)} ${f1(cx + rw * .32)} ${f1(ry - 11)}H${f1(cx - rw * .32)}Q${f1(cx - rw * .55)} ${f1(ry - 5)} ${f1(cx - rw)} ${f1(ry - 6)}Z`; w += `M${f1(cx - 3)} ${f1(y - 3)}h6v-7h-6Z`; y = ry - 11; }
+  d += `M${f1(cx - 1.5)} ${f1(y)}V${f1(y - 26)}h3V${f1(y)}Z`;
+  return `<path d="${d}" fill="#0f0e10"/><path d="${w}" fill="#ef5b42" opacity=".8"/>`;
+}
+function plum(x, y) { const r = rnd(5); const br = `M${x + 60} ${y}C${x - 20} ${y + 40} ${x - 90} ${y + 60} ${x - 210} ${y + 120}M${x - 60} ${y + 52}C${x - 80} ${y + 90} ${x - 120} ${y + 110} ${x - 150} ${y + 150}M${x - 140} ${y + 86}C${x - 170} ${y + 80} ${x - 200} ${y + 92} ${x - 240} ${y + 84}`; let bl = ''; for (let i = 0; i < 28; i++) { const t = r(), bx = x + 60 - t * 270 + (r() - .5) * 40, by2 = y + t * 130 + (r() - .5) * 40, rr = 3 + r() * 4; bl += `<circle cx="${f1(bx)}" cy="${f1(by2)}" r="${f1(rr)}" fill="${r() < .6 ? '#f4a7ac' : '#ef5b42'}" opacity="${f1(.7 + r() * .3)}"/>`; } return `<path d="${br}" stroke="#1a1111" stroke-width="5" fill="none" stroke-linecap="round"/>${bl}`; }
+function megaTower(cx, by) { const top = 74; let bands = ''; for (let yy = top + 70; yy < by; yy += 34) { const t = (yy - top) / (by - top), hw = 20 + 60 * t; bands += `M${f1(cx - hw + 6)} ${yy}H${f1(cx + hw - 6)}`; } return `<path d="M${cx} ${top}L${cx - 70} ${top - 260}L${cx - 20} ${top - 260}ZM${cx} ${top}L${cx + 70} ${top - 260}L${cx + 20} ${top - 260}Z" fill="#34e7ff" opacity=".06"/><path d="M${cx - 80} ${by}L${cx - 46} ${top + 40}L${cx - 20} ${top}H${cx + 20}L${cx + 46} ${top + 40}L${cx + 80} ${by}Z" fill="#080c18"/><path d="${bands}" stroke="#34e7ff" stroke-opacity=".3" stroke-width="1.2"/><path d="M${cx - 80} ${by}L${cx - 46} ${top + 40}L${cx - 20} ${top}M${cx + 80} ${by}L${cx + 46} ${top + 40}L${cx + 20} ${top}" stroke="#34e7ff" stroke-width="2" fill="none" opacity=".85"/><path d="M${cx} ${top}V${top - 70}" stroke="#9ff6ff" stroke-width="2"/><circle cx="${cx}" cy="${top - 72}" r="4" fill="#ff3fb4"/><ellipse cx="${cx}" cy="${top + 24}" rx="70" ry="12" stroke="#ff3fb4" stroke-width="10" fill="none" opacity=".15"/><ellipse cx="${cx}" cy="${top + 24}" rx="70" ry="12" stroke="#ff3fb4" stroke-width="2.5" fill="none" opacity=".9"/>`; }
+function neon(r, a) { let s = ''; a.filter(() => r() < .14).forEach(([x, y, w]) => { const h = 22 + r() * 40, c = r() < .5 ? '#34e7ff' : '#ff3fb4', sx = x + (r() < .5 ? 2 : w - 10); s += `<rect x="${f1(sx - 4)}" y="${f1(y + 14)}" width="14" height="${f1(h + 8)}" fill="${c}" opacity=".15"/><rect x="${f1(sx)}" y="${f1(y + 18)}" width="6" height="${f1(h)}" fill="${c}" opacity=".9"/>`; }); return s; }
+function gothicCity(r, base, col, hmin, hmax) { let d = '', x = X0; while (x < X1) { const w = 24 + r() * 46, h = hmin * .4 + r() * hmax * .6; d += `M${f1(x)} ${base + 40}V${f1(base - h)}L${f1(x + w / 2)} ${f1(base - h - w * (.8 + r() * 1.6))}L${f1(x + w)} ${f1(base - h)}V${base + 40}Z`; x += w + r() * 10; } return `<path d="${d}" fill="${col}"/>`; }
+function cathedral(cx, by) { const d = `M${cx - 150} ${by + 40}V${by - 170}L${cx - 120} ${by - 230}L${cx - 90} ${by - 170}V${by - 150}H${cx - 60}V${by - 210}L${cx} ${by - 300}L${cx + 60} ${by - 210}V${by - 150}H${cx + 90}V${by - 170}L${cx + 120} ${by - 230}L${cx + 150} ${by - 170}V${by + 40}ZM${cx - 128} ${by - 226}L${cx - 120} ${by - 330}L${cx - 112} ${by - 226}ZM${cx + 112} ${by - 226}L${cx + 120} ${by - 330}L${cx + 128} ${by - 226}ZM${cx - 6} ${by - 292}L${cx} ${by - 380}L${cx + 6} ${by - 292}Z`; return `<path d="${d}" fill="#0c0408"/><circle cx="${cx}" cy="${by - 176}" r="26" fill="#ff3248" opacity=".5"/><path d="M${cx - 26} ${by - 176}h52M${cx} ${by - 202}v52M${cx - 18} ${by - 194}l36 36M${cx + 18} ${by - 194}l-36 36" stroke="#0c0408" stroke-width="2"/><circle cx="${cx}" cy="${by - 176}" r="26" fill="none" stroke="#ff8a94" stroke-width="2" opacity=".7"/><path d="M${cx - 18} ${by + 40}V${by - 40}Q${cx} ${by - 80} ${cx + 18} ${by - 40}V${by + 40}Z" fill="#ff3248" opacity=".32"/><path d="M${cx - 104} ${by - 120}v-30a8 8 0 0 1 16 0v30ZM${cx + 88} ${by - 120}v-30a8 8 0 0 1 16 0v30Z" fill="#ff3248" opacity=".4"/>`; }
+function bats(r, x0, x1, y0, y1, n) { let d = ''; for (let i = 0; i < n; i++) { const x = x0 + r() * (x1 - x0), y = y0 + r() * (y1 - y0), s = 7 + r() * 7; d += `M${f1(x - s)} ${f1(y)}Q${f1(x - s * .6)} ${f1(y - s * .5)} ${f1(x - s * .3)} ${f1(y - s * .15)}Q${f1(x - s * .15)} ${f1(y - s * .4)} ${f1(x)} ${f1(y - s * .1)}Q${f1(x + s * .15)} ${f1(y - s * .4)} ${f1(x + s * .3)} ${f1(y - s * .15)}Q${f1(x + s * .6)} ${f1(y - s * .5)} ${f1(x + s)} ${f1(y)}Q${f1(x + s * .6)} ${f1(y - s * .12)} ${f1(x + s * .45)} ${f1(y + s * .08)}Q${f1(x + s * .2)} ${f1(y - s * .04)} ${f1(x)} ${f1(y + s * .25)}Q${f1(x - s * .2)} ${f1(y - s * .04)} ${f1(x - s * .45)} ${f1(y + s * .08)}Q${f1(x - s * .6)} ${f1(y - s * .12)} ${f1(x - s)} ${f1(y)}Z`; } return `<path d="${d}" fill="#0a0306"/>`; }
+function pines(r, base, hmin, hmax, col, op) { let d = '', x = X0; while (x < X1) { const h = hmin + r() * (hmax - hmin), w = h * (.34 + r() * .12), mx = x + w / 2; for (let k = 0; k < 3; k++) { const tw = w * (1 - k * .26), ty = base - h * k * .26; d += `M${f1(mx - tw / 2)} ${f1(ty)}L${f1(mx)} ${f1(ty - h * .5)}L${f1(mx + tw / 2)} ${f1(ty)}Z`; } d += `M${f1(mx - 2)} ${base + 40}V${base - 4}h4V${base + 40}Z`; x += w * (.5 + r() * .4); } return `<path d="${d}" fill="${col}" opacity="${op}"/><rect x="${X0}" y="${base}" width="${X1 - X0}" height="200" fill="${col}" opacity="${op}"/>`; }
+function worldTree(cx, by) { const r = rnd(8); const trunk = `M${cx - 150} ${by}C${cx - 110} ${by - 30} ${cx - 80} ${by - 70} ${cx - 74} ${by - 160}C${cx - 66} ${by - 300} ${cx - 60} ${by - 420} ${cx - 52} -60H${cx + 52}C${cx + 60} ${by - 420} ${cx + 66} ${by - 300} ${cx + 74} ${by - 160}C${cx + 80} ${by - 70} ${cx + 110} ${by - 30} ${cx + 150} ${by}Z`; const roots = `M${cx - 74} ${by - 60}C${cx - 140} ${by - 30} ${cx - 220} ${by - 10} ${cx - 300} ${by}H${cx - 150}ZM${cx + 74} ${by - 60}C${cx + 140} ${by - 30} ${cx + 230} ${by - 10} ${cx + 320} ${by}H${cx + 150}Z`; let can = '', lit2 = ''; for (let i = 0; i < 24; i++) { const x = cx - 540 + r() * 1080, y = -70 + r() * 160, rr = 70 + r() * 120; can += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr)}"/>`; lit2 += `<circle cx="${f1(x - rr * .12)}" cy="${f1(y - rr * .16)}" r="${f1(rr * .82)}"/>`; } const veins = `M${cx - 20} ${by - 20}C${cx - 30} ${by - 200} ${cx - 10} ${by - 320} ${cx - 24} -40M${cx + 24} ${by - 30}C${cx + 34} ${by - 180} ${cx + 16} ${by - 300} ${cx + 30} -40M${cx - 46} ${by - 90}C${cx - 52} ${by - 200} ${cx - 40} ${by - 280} ${cx - 44} ${by - 380}`; return `<path d="${trunk}${roots}" fill="#06140d"/><path d="${veins}" stroke="#4be391" stroke-opacity=".38" stroke-width="2" fill="none"/><g fill="#061a10">${can}</g><g fill="#0e2c1d" opacity=".75">${lit2}</g>`; }
+function ruins(r, base, col, hmin, hmax) { let d = '', x = X0; while (x < X1) { const w = 30 + r() * 70, h = hmin + r() * (hmax - hmin), n = 2 + (r() * 4 | 0); d += `M${f1(x)} ${base + 40}V${f1(base - h)}`; for (let k = 1; k <= n; k++) d += `L${f1(x + w * k / n)} ${f1(base - h + (r() - .3) * h * .35)}`; d += `V${base + 40}Z`; x += w + r() * 14; } return `<path d="${d}" fill="${col}"/>`; }
+function styx(r, y) { let d = `M${X0} ${y}Q${X0 + 150} ${y + 22} ${X0 + 300} ${y}`; for (let x = X0 + 600; x <= X1; x += 300) d += `T${x} ${f1(y + (r() - .5) * 16)}`; return d; }
+function tombs(r, base) { let d = '', x = X0; while (x < X1) { const h = 12 + r() * 26, w = 6 + r() * 8; d += r() < .5 ? `M${f1(x)} ${base + 20}V${f1(base - h)}h${f1(w)}V${base + 20}Z` : `M${f1(x + w / 2 - 1.5)} ${base + 20}V${f1(base - h)}h3V${base + 20}ZM${f1(x)} ${f1(base - h * .7)}h${f1(w + 3)}v3h${f1(-w - 3)}Z`; x += 20 + r() * 70; } return `<path d="${d}" fill="#050708"/>`; }
+function fortress(cx, by) { let d = `M${cx - 200} ${by + 40}V${by - 60}`; for (let x = cx - 200; x < cx + 200; x += 20) d += `L${x + 10} ${by - 78}L${x + 20} ${by - 60}`; d += `V${by + 40}Z`; let w = ''; [[-150, 26, 150], [-95, 34, 220], [-40, 30, 180], [0, 46, 340], [44, 30, 190], [100, 34, 230], [156, 26, 160]].forEach(([dx, ww, h]) => { d += `M${cx + dx - ww / 2} ${by - 50}L${f1(cx + dx - ww * .18)} ${f1(by - h * .55)}L${cx + dx} ${by - h}L${f1(cx + dx + ww * .18)} ${f1(by - h * .55)}L${cx + dx + ww / 2} ${by - 50}Z`; w += `M${cx + dx - 2} ${f1(by - h * .42)}h4v9h-4Z`; }); return `<path d="${d}" fill="#0b0303"/><path d="${w}" fill="#ff6a2b" opacity=".9"/>`; }
+function cracks(r, n, y0, y1) { let d = ''; for (let i = 0; i < n; i++) { let x = 300 + r() * 1800, y = y0 + r() * (y1 - y0); d += `M${f1(x)} ${f1(y)}`; for (let k = 0; k < 4; k++) { x += (r() - .5) * 40; y += 8 + r() * 14; d += `L${f1(x)} ${f1(y)}`; } } return `<path d="${d}" stroke="#ff6a2b" stroke-width="6" opacity=".18" fill="none"/><path d="${d}" stroke="#ffb347" stroke-width="1.6" opacity=".8" fill="none"/>`; }
+function island(cx, cy, w) { const r = rnd(cx | 0), hw = w / 2, dep = w * .62; let d = `M${f1(cx - hw)} ${f1(cy)}`; for (let k = 1; k <= 7; k++) { const t = k / 8; d += `L${f1(cx - hw * (1 - t))} ${f1(cy + dep * Math.pow(t, 1.5) * (.85 + r() * .3))}`; } d += `L${f1(cx)} ${f1(cy + dep)}`; for (let k = 7; k >= 1; k--) { const t = k / 8; d += `L${f1(cx + hw * (1 - t))} ${f1(cy + dep * Math.pow(t, 1.5) * (.85 + r() * .3))}`; } d += `L${f1(cx + hw)} ${f1(cy)}Z`; let sp = ''; for (let i = 0; i < 5; i++) { const x = cx - hw * .6 + r() * hw * 1.2, h = 10 + r() * w * .18, ww = 3 + r() * 6; sp += `M${f1(x)} ${f1(cy - 2)}V${f1(cy - h)}l${f1(ww / 2)} -6l${f1(ww / 2)} 6V${f1(cy - 2)}Z`; } return `<ellipse cx="${cx}" cy="${f1(cy + dep * .55)}" rx="${f1(hw * 1.25)}" ry="${f1(dep * .6)}" fill="url(#i8g)"/><path d="${d}" fill="#0b1030"/><path d="${sp}" fill="#141c48"/><ellipse cx="${cx}" cy="${cy}" rx="${hw}" ry="${f1(w * .07)}" fill="#1a2350" stroke="#8fb6ff" stroke-opacity=".55"/>`; }
+function cloudSea(r, y, id, op, n) { let s = ''; for (let i = 0; i < n; i++) s += `<ellipse cx="${f1(X0 + r() * (X1 - X0))}" cy="${f1(y + (r() - .5) * 40)}" rx="${f1(140 + r() * 260)}" ry="${f1(34 + r() * 40)}" fill="url(#${id})" opacity="${op}"/>`; return s; }
+function temple(cx, by) { const span = 260, cw = 16; let d = '', sh = ''; for (let i = 0; i < 7; i++) { const x = cx - span / 2 + i * span / 6 - cw / 2; d += `M${f1(x)} ${by}V${by - 130}h${cw}V${by}Z`; sh += `M${f1(x + cw * .62)} ${by}V${by - 130}h${f1(cw * .38)}V${by}Z`; } d += `M${cx - span / 2 - 26} ${by - 130}H${cx + span / 2 + 26}V${by - 146}H${cx - span / 2 - 26}ZM${cx - span / 2 - 30} ${by - 146}L${cx} ${by - 206}L${cx + span / 2 + 30} ${by - 146}ZM${cx - span / 2 - 36} ${by}H${cx + span / 2 + 36}V${by + 10}H${cx - span / 2 - 36}ZM${cx - span / 2 - 50} ${by + 10}H${cx + span / 2 + 50}V${by + 22}H${cx - span / 2 - 50}Z`; return `<path d="${d}" fill="#fff4dc" opacity=".94"/><path d="${sh}" fill="#c9ad7d" opacity=".55"/>`; }
+
+const S = {};
+S[1] = () => { const SH = 520, r = rnd(11); const d = vgrad('a1', [[0, '#0b0a10'], [.42, '#251912'], [.78, '#6a401e'], [1, '#b97a3a']], 0, SH) + rgrad('a1s', '#ffd38a', .85, 0) + rgrad('a1f', '#f3cf96', .6, 0); let g = sky('a1', SH) + starfield(r, 160, 230) + `<circle cx="1150" cy="455" r="460" fill="url(#a1s)"/>` + `<path d="${ridge(r, 410, 70, SH)}" fill="#3d2817" opacity=".9"/>` + fogs(r, 24, 420, 30, 'a1f', .35) + castle(1150, 470) + `<path d="${ridge(r, 490, 36, SH)}" fill="#110b07"/>` + birds(r, 1320, 1580, 90, 220, 7, '#1a110b'); return `<defs>${d}</defs>${g}`; };
+S[2] = () => { const SH = 520, r = rnd(22); const d = vgrad('b2', [[0, '#0b0e11'], [.5, '#262326'], [.82, '#7c3a2c'], [1, '#b8523a']], 0, SH) + rgrad('b2s', '#ff6a4a', .55, 0) + rgrad('b2f', '#e9e2dc', .45, 0); let g = sky('b2', SH) + starfield(r, 90, 200) + `<circle cx="1220" cy="205" r="300" fill="url(#b2s)"/><circle cx="1220" cy="205" r="104" fill="#e0503c" opacity=".93"/>` + `<path d="${inkPeaks(r, 370, 120, 250, 150, 300, SH)}" fill="#4a4446" opacity=".6"/>` + fogs(r, 28, 360, 34, 'b2f', .3) + `<path d="${inkPeaks(r, 420, 90, 210, 130, 260, SH)}" fill="#2a2729" opacity=".92"/>` + fogs(r, 24, 432, 30, 'b2f', .24) + `<path d="M880 ${SH + 40}C960 420 1010 330 1050 296C1090 330 1150 430 1220 ${SH + 40}Z" fill="#161517"/>` + pagoda(1050, 300) + `<path d="${inkPeaks(r, 500, 40, 120, 120, 220, SH)}" fill="#0b0b0c"/>` + plum(1560, -10); return `<defs>${d}</defs>${g}`; };
+S[3] = () => { const SH = 520, r = rnd(33); const d = vgrad('c3', [[0, '#03050b'], [.55, '#0a1426'], [1, '#3b0f33']], 0, SH) + rgrad('c3h', '#ff3fb4', .45, 0) + winPat('c3p', '#34e7ff', '#ff3fb4'); let g = sky('c3', SH) + starfield(r, 60, 160) + `<ellipse cx="1150" cy="520" rx="900" ry="260" fill="url(#c3h)"/>`; const far = blocks(r, 470, 60, 220, 26, 66, 4); g += `<path d="${rp(far)}" fill="#0c1222"/>${lit(r, far, 'c3p', .35)}` + megaTower(1150, 520); const mid = blocks(r, 520, 80, 280, 30, 80, 3).map(b => (b[0] + b[2] > 1040 && b[0] < 1260) ? [b[0], 520 - Math.min(520 - b[1], 90), b[2], b[3]] : b); g += `<path d="${rp(mid)}" fill="#070a14"/>${lit(r, mid, 'c3p', .6)}${neon(r, mid)}`; g += `<path d="${rp(blocks(r, 560, 40, 150, 40, 110, 2))}" fill="#03050a"/>`; return `<defs>${d}</defs>${g}`; };
+S[4] = () => { const SH = 520, r = rnd(44); const d = vgrad('d4', [[0, '#050207'], [.6, '#1a0610'], [1, '#3a0816']], 0, SH) + rgrad('d4g', '#ff3248', .5, 0) + '<radialGradient id="d4m" cx=".42" cy=".38"><stop offset="0" stop-color="#ff7a84"/><stop offset=".55" stop-color="#d0182c"/><stop offset="1" stop-color="#7c0817"/></radialGradient>' + rgrad('d4f', '#ff3248', .32, 0); let g = sky('d4', SH) + starfield(r, 120, 260) + `<circle cx="1180" cy="196" r="420" fill="url(#d4g)"/><circle cx="1180" cy="196" r="128" fill="url(#d4m)"/><g fill="#5e0612" opacity=".35"><circle cx="1140" cy="170" r="20"/><circle cx="1215" cy="232" r="14"/><circle cx="1196" cy="150" r="9"/><circle cx="1120" cy="236" r="11"/></g><g fill="#0a0408" opacity=".55"><ellipse cx="1080" cy="214" rx="190" ry="10"/><ellipse cx="1290" cy="176" rx="150" ry="7"/></g>` + gothicCity(r, 470, '#14060c', 120, 260) + cathedral(1150, 500) + fogs(r, 28, 500, 30, 'd4f', .5) + `<path d="${ridge(r, 508, 16, SH)}" fill="#070306"/>` + bats(r, 1000, 1420, 90, 300, 8); return `<defs>${d}</defs>${g}`; };
+S[5] = () => { const SH = 520, r = rnd(55); const d = vgrad('e5', [[0, '#020a07'], [.55, '#0a1d14'], [1, '#1a412c']], 0, SH) + rgrad('e5g', '#b6ffcf', .3, 0) + rgrad('e5f', '#cfeedd', .4, 0) + vgrad('e5r', [[0, '#c8ffd8', .13], [1, '#c8ffd8', 0]], 0, SH); let g = sky('e5', SH) + starfield(r, 70, 180) + `<circle cx="1150" cy="140" r="520" fill="url(#e5g)"/>` + `<path d="M1030 -40L950 520H1000L1090 -40ZM1250 -40L1300 520H1380L1290 -40ZM890 -40L700 520H760L950 -40Z" fill="url(#e5r)"/>` + pines(r, 470, 60, 150, '#0f2a1d', .8) + fogs(r, 28, 452, 30, 'e5f', .3) + worldTree(1150, 540) + pines(r, 505, 50, 120, '#081a11', 1) + fogs(r, 20, 515, 20, 'e5f', .22) + pines(r, 540, 30, 80, '#030b07', 1); return `<defs>${d}</defs>${g}`; };
+S[6] = () => { const SH = 520, r = rnd(66); const d = vgrad('g6', [[0, '#050709'], [.6, '#111a1c'], [1, '#26302f']], 0, SH) + rgrad('g6c', '#9fe3dc', .45, 0) + rgrad('g6f', '#b9d6d2', .35, 0); const rv = styx(r, 456); let g = sky('g6', SH) + starfield(r, 140, 260) + `<circle cx="1190" cy="160" r="270" fill="url(#g6c)"/><circle cx="1190" cy="160" r="86" fill="#04070a"/><circle cx="1190" cy="160" r="86" fill="none" stroke="#e6fffb" stroke-width="2.5" opacity=".9"/>` + ruins(r, 400, '#1b2326', 80, 220) + fogs(r, 24, 402, 28, 'g6f', .3) + ruins(r, 432, '#11171a', 50, 150) + `<path d="${ridge(r, 446, 10, SH)}" fill="#090c0d"/>` + `<path d="${rv}" stroke="#9fe3dc" stroke-width="26" fill="none" opacity=".14"/><path class="flowd" d="${rv}" stroke="#bff3ee" stroke-width="4" fill="none" stroke-dasharray="36 22" opacity=".95"/>` + tombs(r, 492); return `<defs>${d}</defs>${g}`; };
+S[7] = () => { const SH = 520, r = rnd(77); const d = vgrad('h7', [[0, '#0a0404'], [.5, '#290906'], [1, '#7c1d0b']], 0, SH) + rgrad('h7g', '#ff6a2b', .55, 0) + vgrad('h7l', [[0, '#ffb347'], [1, '#d0281e']], 490, 540); let cl = ''; for (let i = 0; i < 22; i++) cl += `<ellipse cx="${f1(X0 + r() * (X1 - X0))}" cy="${f1(20 + r() * 110)}" rx="${f1(160 + r() * 260)}" ry="${f1(24 + r() * 34)}"/>`; let g = sky('h7', SH) + `<g fill="#150605" opacity=".85">${cl}</g><ellipse cx="1150" cy="520" rx="1000" ry="300" fill="url(#h7g)"/>` + `<path d="${spikes(r, 420, 60, 200, 70, 160, SH)}" fill="#1c0806"/>` + fortress(1150, 470) + `<path d="${spikes(r, 476, 40, 130, 60, 140, SH)}" fill="#0e0404"/>` + cracks(r, 14, 410, 470) + `<path d="M${X0} 496Q800 486 1150 500T3600 494V560H${X0}Z" fill="url(#h7l)" opacity=".9"/>` + `<path d="${spikes(r, 528, 20, 70, 40, 90, SH)}" fill="#070202"/>`; return `<defs>${d}</defs>${g}`; };
+S[8] = () => { const SH = 520, r = rnd(88); const d = vgrad('i8', [[0, '#02030a'], [.6, '#0a1031'], [1, '#17205a']], 0, SH) + rgrad('i8a', '#8fb6ff', .22, 0) + rgrad('i8b', '#c9a8ff', .2, 0) + rgrad('i8c', '#5a7cff', .18, 0) + rgrad('i8g', '#8fb6ff', .45, 0); let fl = ''; for (let i = 0; i < 10; i++) { const x = 400 + r() * 1700, y = r() * 420, L = 6 + r() * 8; fl += `<path d="M${f1(x - L)} ${f1(y)}H${f1(x + L)}M${f1(x)} ${f1(y - L)}V${f1(y + L)}" stroke="#fff" stroke-opacity=".6"/><circle cx="${f1(x)}" cy="${f1(y)}" r="1.6" fill="#fff"/>`; } let g = sky('i8', SH) + `<ellipse cx="880" cy="160" rx="520" ry="220" fill="url(#i8a)"/><ellipse cx="1420" cy="260" rx="420" ry="180" fill="url(#i8b)"/><ellipse cx="560" cy="380" rx="600" ry="200" fill="url(#i8c)"/>` + starfield(r, 420, SH) + fl + `<g fill="none" stroke="#8fb6ff" stroke-opacity=".28" stroke-dasharray="2 9"><ellipse cx="1150" cy="300" rx="1000" ry="120" transform="rotate(-8 1150 300)"/><ellipse cx="1150" cy="330" rx="760" ry="80" transform="rotate(5 1150 330)"/></g>` + island(600, 380, 180) + island(820, 200, 140) + island(1480, 170, 120) + island(1700, 400, 160) + island(1150, 300, 320) + `<path d="M1250 70l64-7 34 7-34 7zM1290 63l-14-12h18l14 12z" fill="#c9d6ff"/><circle cx="1248" cy="70" r="7" fill="#8fb6ff" opacity=".7"/>`; return `<defs>${d}</defs>${g}`; };
+S[9] = () => { const SH = 520, r = rnd(99); const d = vgrad('j9', [[0, '#0e0c17'], [.4, '#3a3152'], [.78, '#a88d6c'], [1, '#ecd3a3']], 0, SH) + rgrad('j9h', '#fff1c9', .7, 0) + rgrad('j9c', '#fff6e2', .9, 0) + vgrad('j9r', [[0, '#fff4d6', .16], [1, '#fff4d6', 0]], -120, SH); let rays = ''; for (let i = 0; i < 18; i++) { const a = -.62 + i * (1.24 / 17) + (r() - .5) * .04, w = 6 + r() * 16, x2 = 1150 + Math.sin(a) * 900, y2 = -120 + Math.cos(a) * 900; rays += `M1150 -120L${f1(x2 - w)} ${f1(y2)}L${f1(x2 + w)} ${f1(y2)}Z`; } let g = sky('j9', SH) + starfield(r, 90, 200) + `<path d="${rays}" fill="url(#j9r)"/><circle cx="1150" cy="150" r="300" fill="url(#j9h)"/><ellipse cx="1150" cy="150" rx="210" ry="52" fill="none" stroke="#ffe7a8" stroke-width="16" opacity=".14"/><ellipse cx="1150" cy="150" rx="210" ry="52" fill="none" stroke="#fff3cf" stroke-width="3" opacity=".9"/>` + cloudSea(r, 432, 'j9c', .5, 40) + temple(1150, 410) + cloudSea(r, 480, 'j9c', .8, 46) + cloudSea(r, 525, 'j9c', 1, 60); return `<defs>${d}</defs>${g}`; };
+
+/* camera: keep the subject at a set share of the width at any size */
+const CAMS = new Map();
+function fit(svg) { const c = CAMS.get(svg); if (!c) return; const W = svg.clientWidth, Hh = svg.clientHeight; if (!W || !Hh) return; const s = Hh / c.SH, vw = W / s, fr = c.fr(innerWidth); svg.setAttribute('viewBox', `${f1(c.fx - fr * vw)} 0 ${f1(vw)} ${c.SH}`); }
+const ro = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => fit(e.target))) : null;
+function camera(svg, SH, fx, fr) { CAMS.set(svg, { SH, fx, fr }); if (ro) ro.observe(svg); fit(svg); }
+
+/* ---------- cards ---------- */
+const pic = c => `<div class="pic" data-i="${esc(c.name.slice(0, 1))}"><img src="${IMG(c.name)}" alt="${esc(c.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`;
+const chipsH = a => `<div class="chips">${a.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>`;
+const gradeH = c => c.lv === '?' ? '<b>Lv.?</b>' : `<b>${rankOf(c.lv)}급</b><span>Lv.${esc(c.lv)}</span>`;
+function licCard(c) { const dk = c.aff === '흑성회'; return `<article class="lic${dk ? ' dark' : ''}" tabindex="0" role="button" data-cid="${c.id}" data-list="modern" aria-label="${esc(c.name)} 프로필 열기"><div class="lic-top"><span>${dk ? '위험 인물 기록' : '헌터 등록증'}</span><span>${esc(c.aff)}</span></div><div class="lic-b">${pic(c)}<i class="seal" aria-hidden="true"></i><div class="lic-i"><h4>${esc(c.name)}</h4><p class="row">${ICON[c.cls]}${esc(c.cls)}</p><p class="grade"><b>${rankOf(c.lv)}급</b><span>Lv.${esc(c.lv)}</span></p><p class="ab">「${esc(c.ability)}」</p><p class="st8">배후성 [${esc(c.star)}]</p></div></div><i class="holo" aria-hidden="true"></i><i class="glit" aria-hidden="true"></i></article>`; }
+function ccCard(c, key) { return `<article class="cc" tabindex="0" role="button" data-cid="${c.id}" data-list="${key}" aria-label="${esc(c.name)} 프로필 열기">${pic(c)}<div class="cc-i"><p class="a">${esc(c.aff)} ${esc(c.title)}</p><h4>${esc(c.name)}</h4><p class="g">${gradeH(c)}</p></div><i class="holo" aria-hidden="true"></i><i class="glit" aria-hidden="true"></i></article>`; }
+function admCard(c, key) { return `<article class="cc adm" tabindex="0" role="button" data-cid="${c.id}" data-list="${key}" aria-label="${esc(c.name)} 프로필 열기">${pic(c)}<div class="adm-i"><p class="lab">${TOWER_GLYPH}탑의 관리자</p><h4>${esc(c.name)}</h4><p class="q">${esc(c.title)}${c.look ? ', ' + esc(c.look) : ''}</p>${chipsH(c.traits)}<p class="q">말투: ${esc(c.speech)}</p><p class="g">Lv.?</p></div><i class="holo" aria-hidden="true"></i><i class="glit" aria-hidden="true"></i></article>`; }
+
+/* ---------- modern ---------- */
+function renderModern() {
+  const W = D.world;
+  const ms = $('#mScene'); ms.innerHTML = modernScene(); camera(ms, 1000, 1000, w => w >= 900 ? .68 : w >= 600 ? .6 : .52);
+  $('#mLead').textContent = W.bg;
+  $('#mTl').innerHTML = W.open.map(([when, title, text]) => `<li><span class="when">${esc(when)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('');
+  $('#mProg').innerHTML = FLOORS.map(f => `<a class="${f.n <= 5 ? 'ok' : f.n === 6 ? 'front' : ''}" href="#floor-${f.n}" aria-label="${f.n}층 ${f.kind} ${f.name}"><b>${f.n}</b><span>${f.n <= 5 ? '확보' : f.n === 6 ? '최전선' : esc(f.name)}</span></a>`).join('');
+  const sysw = `<div class="sysw" aria-hidden="true"><div class="sysw-h">상태창</div><dl>${['레벨', '고유능력', '클래스', '스킬', '계약'].map((k, i) => `<div><dt>${k}</dt><dd style="--w:${[38, 64, 52, 80, 46][i]}%"></dd></div>`).join('')}</dl></div>`;
+  const cst = `<svg class="cst" viewBox="0 0 220 70" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M12 52L48 30L86 40L120 14L160 26L204 10M86 40L104 62" stroke="currentColor" stroke-width="1" fill="none" opacity=".5"/>${[[12, 52], [48, 30], [86, 40], [120, 14], [160, 26], [204, 10], [104, 62]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === 3 ? 4 : 2.6}"/>`).join('')}</svg>`;
+  const party = Array.from({ length: 4 }, () => '<svg viewBox="0 0 24 32" aria-hidden="true"><circle cx="12" cy="8" r="5.5"/><path d="M2 31c0-7 4.5-12 10-12s10 5 10 12z"/></svg>').join('');
+  $('#mRules').innerHTML = `<article class="rule w2"><h3>게이트와 성유물</h3><div class="spec" role="img" aria-label="색 순서: 빨강, 주황, 노랑, 초록, 파랑, 남색, 보라, 블랙">${GATE.map(([k, c]) => `<div><i style="--c:${c}"></i><span>${k}</span></div>`).join('')}</div><div class="scale"><b>게이트</b><span>낮은 난이도·계층</span><span>높은 난이도·계층</span></div><div class="scale"><b>성유물</b><span>최하급</span><span>최상급</span></div><div class="two"><div><h4>게이트</h4><p>${esc(W.gate)}</p></div><div><h4>성유물</h4><p>${esc(W.relic)}</p></div></div></article>`
+    + `<article class="rule" style="justify-content:space-between"><h3>코인</h3><p class="big">1C = 1,000원</p><p>${esc(W.coin)}</p></article>`
+    + `<article class="rule"><h3>시스템</h3>${sysw}<p>${esc(W.system)}</p></article>`
+    + `<article class="rule"><h3>성좌</h3>${cst}<p>${esc(W.star)}</p></article>`
+    + `<article class="rule"><h3>적정 공략 인원</h3><div class="party">${party}</div><p>${esc(W.party)}</p></article>`;
+  $('#mRule').innerHTML = `<b>규칙</b><p>${esc(W.lvrule)}</p>`;
+  const lmin = Math.log10(40), lmax = Math.log10(D.ranks[D.ranks.length - 1][2]);
+  $('#mRanks').innerHTML = `<div class="rk-head"><span>승급</span><span>필요 경험치, 로그 눈금</span><span class="r">경험치</span><span>승급 퀘스트</span></div>` + D.ranks.map(([a, b, exp, q]) => `<div class="rk"><div class="rk-ab"><div><div style="display:flex;align-items:center;gap:8px"><b>${RANK[a]}</b>${ARW}<b>${RANK[b]}</b></div><small>Lv.${a} → Lv.${b}</small></div></div><div class="rk-bar"><i style="--w:${((Math.log10(exp) - lmin) / (lmax - lmin) * 100).toFixed(1)}%"></i></div><div class="rk-x">${exp.toLocaleString('ko-KR')}</div><p class="rk-q">${esc(q)}</p></div>`).join('');
+  $('#mClasses').innerHTML = D.classes.map(([k, d]) => { const who = MODERN.filter(c => c.cls === k); return `<article class="cl"><div class="cl-h">${ICON[k]}<div><h3>${k}</h3><span class="en">${EN[k]}</span></div></div><p>${esc(d)}</p><div><p class="who">현대 인물 ${who.length}명</p><div class="chips">${who.map(c => `<button class="chip" type="button" data-cid="${c.id}" data-list="modern">${esc(c.name)}</button>`).join('')}</div></div></article>`; }).join('');
+  const C = D.concepts;
+  $('#mFlow').innerHTML = `<article class="node to n-a1"><span class="tag">각성</span><h3>고유능력</h3><p>${esc(C.innate)}</p></article><article class="node to n-a2"><span class="tag">구현</span><h3>스킬</h3><p>${esc(C.skill)}</p></article><article class="node to n-b1"><span class="tag">위업과 업적</span><h3>칭호</h3><p>${esc(C.title)}</p></article><article class="node to n-b2"><span class="tag">결합</span><h3>개념</h3><p>${esc(C.concept)}</p></article><article class="node fin"><span class="tag">상위 개념의 절기</span><h3>성명 절기</h3><p>${esc(C.sig)}</p><div class="chips">${['뇌전', '관통', '태풍'].map(x => `<span class="chip">${x}</span>`).join('')}</div><p class="ss">SS급 승급 퀘스트: ${esc(D.ranks[6][3])}</p></article>`;
+  const G = {}; D.guilds.forEach(g => { G[g[0]] = g; });
+  const cards = aff => MODERN.filter(c => c.aff === aff).map(licCard).join('');
+  const guild = k => { const [n, hj, where, desc] = G[k]; return `<div class="org"><div class="org-i"><div class="emb${/^[A-Z]/.test(hj) ? ' lat' : ''}" aria-hidden="true">${hj}</div><h4>${n}</h4><p class="where">${where}</p><p>${esc(desc)}</p></div><div class="cards">${cards(n)}</div></div>`; };
+  $('#mOrgs').innerHTML = `<div class="org-g"><h3>헌터 통제 기구</h3><div class="org"><div class="org-i"><div class="emb" aria-hidden="true">協會</div><h4>국제헌터연맹 IHF</h4><p>${esc(W.ihf)}</p><h4 class="s">국가별 헌터 협회</h4><p>${esc(W.national)}</p></div><div class="cards"><p class="cards-cap">한국헌터협회 소속</p>${cards('한국헌터협회')}</div></div></div>`
+    + `<div class="org-g"><h3>한국 4대 길드</h3>${['백야', '창천', '신화', '무영'].map(guild).join('')}</div>`
+    + `<div class="org-g"><h3>해외 대표 길드</h3>${['아틀라스', '야타가라스', '천룡'].map(guild).join('')}</div>`
+    + `<div class="org-g"><h3>무소속</h3><div class="org"><div class="org-i"><div class="emb" aria-hidden="true">無所屬</div><h4>무소속</h4><p>어느 길드에도 속하지 않고 움직이는 헌터들</p></div><div class="cards">${cards('무소속')}</div></div></div>`
+    + `<div class="org dark"><div class="org-i"><div class="emb" aria-hidden="true">黑星會</div><h4>흑성회</h4><p class="where">전 세계적 테러 신디케이트</p><p>${esc(W.heuk)}</p><h4 class="s">외신</h4><p>${esc(W.outer)}</p><h4 class="s">마인</h4><p>${esc(W.main)}</p><span class="stamp">위험 단체</span></div><div class="cards">${cards('흑성회')}</div></div>`;
+}
+
+/* ---------- tower ---------- */
+function renderTower() {
+  const W = D.world;
+  const ts = $('#tScene'); ts.innerHTML = towerScene(); camera(ts, 1100, 1000, w => w >= 1000 ? .62 : w >= 600 ? .4 : .5);
+  $('#tLead').textContent = W.tower;
+  $('#tRules').innerHTML = [['입장', W.enter], ['권장 레벨', W.level], ['관문', W.gwanmun], ['원주민', W.native], ['관리자', W.admin]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('#fList').innerHTML = FLOORS.map(f => `<li><a href="#floor-${f.n}" style="--fa:${ACC[f.n - 1]}"><span class="fl-n" aria-hidden="true">${f.n}</span><span class="fl-t"><span class="fl-h"><b>${f.n}층 ${esc(f.kind)} ${esc(f.name)}</b><i>${f.hanja}</i></span><span class="fl-d">${esc(f.desc)}</span></span><span class="fl-f">${f.factions.map(([nm, st]) => `<span class="sp ${STANCE[st]}">${esc(nm)}</span>`).join('') || '<span class="fl-none">세력 기록 없음</span>'}</span><span class="fl-m"><span>권장 <b>Lv.${f.n}</b></span><span>인물 <b>${f.chars.length}</b>명</span></span></a></li>`).join('');
+}
+
+/* ---------- floor ---------- */
+function renderFloor(n) {
+  const f = FLOORS[n - 1], gate = f.gate, key = 'f' + n;
+  document.body.style.setProperty('--acc', ACC[n - 1]);
+  const fs = $('#fScene'); fs.innerHTML = S[n](); camera(fs, 520, 1150, w => w >= 700 ? .7 : .5); fs.setAttribute('aria-label', `${n}층 ${f.kind} ${f.name}의 풍경`);
+  $('#fHj').textContent = f.hanja;
+  const status = n <= 5 ? '주요 교역로와 인류의 전진기지 확보' : n === 6 ? '공략의 최전선' : (f.status || '');
+  $('#fHead').innerHTML = `<div class="f-tt"><span class="f-num" aria-hidden="true">${n}</span><div><h1 class="f-title"><span class="sr">${n}층 </span>${esc(f.kind)} ${esc(f.name)}</h1><p class="f-en">${esc(f.en)}</p></div></div><p class="f-desc">${esc(f.desc)}</p><ul class="f-meta"><li><span>권장 레벨</span><b>Lv.${n}</b></li><li><span>${gate ? '다음 층 관문' : '관문'}</span><b>${gate ? esc(gate[0]) : '없음, 종착지'}</b></li>${n <= 7 ? `<li><span>대응 게이트</span><b><i class="sw" style="--c:${GATE[n - 1][1]}"></i>${GATE[n - 1][0]}</b></li>` : ''}${status ? `<li><span>현황</span><b>${esc(status)}</b></li>` : ''}</ul>`;
+  $('#fRail').innerHTML = `<a class="back" href="#tower"><b>${TOWER_GLYPH}</b><span>탑 전경</span></a>` + FLOORS.slice().reverse().map(x => `<a href="#floor-${x.n}" class="${x.n === n ? 'on' : ''}" style="--fa:${ACC[x.n - 1]}"${x.n === n ? ' aria-current="page"' : ''} aria-label="${x.n}층 ${x.kind} ${x.name}"><b>${x.n}</b><span>${esc(x.kind)} ${esc(x.name)}</span></a>`).join('');
+  { const rl = $('#fRail'), on = $('#fRail .on'); if (on && rl.scrollWidth > rl.clientWidth) rl.scrollLeft = Math.max(0, on.offsetLeft - (rl.clientWidth - on.offsetWidth) / 2); }
+  const used = new Set(f.factions.map(x => norm(x[2])));
+  const grpOf = k => f.groups.find(g => norm(g.t) === norm(k));
+  const ent = es => `<dl class="ent">${es.filter(([k]) => !(gate && k === gate[0])).map(([k, v]) => k ? `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>` : `<div class="note"><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  let h = '';
+  if (f.factions.length) h += `<section class="f-sec"><div class="f-sh"><h2>세력 구도</h2><p class="legend"><span class="sp pro">친인류</span><span class="sp neu">중립</span><span class="sp hos">적대</span></p></div><div class="fac-grid">${f.factions.map(([nm, st, k]) => { const g = grpOf(k); return `<article class="fac ${STANCE[st]}"><header><h3>${esc(nm)}</h3><span class="sp ${STANCE[st]}">${st}</span></header>${g ? ent(g.e) : ''}</article>`; }).join('')}</div></section>`;
+  const others = f.groups.filter(g => !used.has(norm(g.t)));
+  if (others.length) h += `<section class="f-sec"><div class="f-sh"><h2>지역과 그 밖의 세력</h2></div><div class="grp-grid">${others.map(g => `<article class="grp"><h3>${esc(g.t)}</h3>${ent(g.e)}</article>`).join('')}</div></section>`;
+  if (gate) { const nx = FLOORS[n]; h += `<section class="f-sec gatep"><div><p class="gp-l">다음 층으로 이어지는 시련의 관문</p><h2>${esc(gate[0])}</h2><p>${esc(gate[1])}</p></div><a class="btn solid" href="#floor-${n + 1}">${josaRo(`${n + 1}층 ${nx.name}`)} 오르기</a></section>`; }
+  if (n === 9) {
+    const f8 = FLOORS[7]; const find = k => { for (const g of f8.groups) for (const [kk, v] of g.e) if (kk === k) return v; return ''; };
+    h += `<section class="f-sec"><div class="f-sh"><h2>관련 기록</h2><p class="cnt">다른 층과 현대의 기록에서 엘리시온을 가리키는 것들</p></div><div class="grp-grid refs"><article class="grp"><p class="src">8층 지역</p><h3>천상의 문</h3><p>${esc(f8.gate[1])}</p></article><article class="grp"><p class="src">8층 별의회</p><h3>천문기록고</h3><p>${esc(find('천문기록고'))}</p></article><article class="grp"><p class="src">8층 사도성단</p><h3>성좌궁</h3><p>${esc(find('성좌궁'))}</p></article><article class="grp"><p class="src">현대, 세계의 규칙</p><h3>성좌</h3><p>${esc(D.world.star)}</p></article><article class="grp"><p class="src">현대, 등급과 승급</p><h3>EX급 승급 퀘스트</h3><p>${esc(D.ranks[8][3])}</p></article><article class="grp sealed"><p class="src">기록 없음</p><h3>세력과 인물</h3><p>엘리시온의 세력 구도와 인물은 아직 기록되지 않았다.</p></article></div></section>`;
+  }
+  if (f.chars.length) { const adm = f.chars.filter(c => c.admin), rest = f.chars.filter(c => !c.admin); h += `<section class="f-sec"><div class="f-sh"><h2>인물</h2><p class="cnt">${f.chars.length}명</p></div><div class="cgrid">${adm.map(c => admCard(c, key)).join('')}${rest.map(c => ccCard(c, key)).join('')}</div></section>`; }
+  const pn = (k, dir) => { const x = FLOORS[k - 1]; return `<a class="pn ${dir}" href="#floor-${k}" style="--fa:${ACC[k - 1]}">${dir === 'prev' ? '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>' : ''}<span><span>${dir === 'prev' ? '아래층' : '위층'}</span><b>${k}층 ${esc(x.kind)} ${esc(x.name)}</b></span>${dir === 'next' ? '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>' : ''}</a>`; };
+  h += `<nav class="f-pn" aria-label="층 이동">${n > 1 ? pn(n - 1, 'prev') : '<span></span>'}${n < 9 ? pn(n + 1, 'next') : '<span></span>'}</nav>`;
+  $('#fMain').innerHTML = h;
+}
+
+/* ---------- glitter texture for holo cards ---------- */
+function glitterTex() { const c = document.createElement('canvas'); c.width = c.height = 220; const g = c.getContext('2d'); const r = rnd(4242); for (let i = 0; i < 520; i++) { const x = r() * 220, y = r() * 220, a = .25 + r() * .75, s = r() < .08 ? 1.6 + r() * 1.4 : .5 + r() * .9; g.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`; g.beginPath(); g.arc(x, y, s, 0, 6.283); g.fill(); if (s > 1.5) { g.fillRect(x - s * 3, y - .4, s * 6, .8); g.fillRect(x - .4, y - s * 3, .8, s * 6); } } H.style.setProperty('--glitter', `url(${c.toDataURL()})`); }
+
+/* ---------- sound ---------- */
+let AC = null, sound = true;
+try { sound = localStorage.getItem('mansang-sound') !== '0'; } catch (e) { }
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } } if (AC && AC.state === 'suspended') AC.resume().catch(() => { }); return AC; }
+function sfxStatic(dur, vol) { if (!sound) return; const a = ac(); if (!a) return; try { const sr = a.sampleRate, n = Math.floor(sr * dur), b = a.createBuffer(1, n, sr), d = b.getChannelData(0); let gate = 1, next = 0; for (let i = 0; i < n; i++) { if (i >= next) { gate = Math.random() < .72 ? .35 + Math.random() * .65 : .04; next = i + Math.floor(sr * (.006 + Math.random() * .03)); } const env = Math.min(1, i / (sr * .008)) * Math.min(1, (n - i) / (sr * .09)); d[i] = (Math.random() * 2 - 1) * gate * env; } const s = a.createBufferSource(); s.buffer = b; const hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 700; const pk = a.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 3400; pk.gain.value = 5; const gn = a.createGain(); gn.gain.value = vol; s.connect(hp); hp.connect(pk); pk.connect(gn); gn.connect(a.destination); s.start(); } catch (e) { } }
+function sfxThump() { if (!sound) return; const a = ac(); if (!a) return; try { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(38, t + .45); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .5); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .52); } catch (e) { } }
+/* ---------- BGM: composed live in the browser, one theme per world ---------- */
+let music = true;
+try { music = localStorage.getItem('mansang-music') !== '0'; } catch (e) { }
+const BGM = (() => {
+  let c = null, master = null, buses = null, noiseBuf = null, cur = null, iv = 0, want = null;
+  const mtf = m => 440 * Math.pow(2, (m - 69) / 12);
+  const SC = { pen: [0, 2, 4, 7, 9], dor: [0, 2, 3, 5, 7, 9, 10], mpen: [0, 3, 5, 7, 10], hm: [0, 2, 3, 5, 7, 8, 11], lyd: [0, 2, 4, 6, 7, 9, 11], phr: [0, 1, 3, 5, 7, 8, 10], aeo: [0, 2, 3, 5, 7, 8, 10] };
+  /* each world: tempo, a four-bar progression and the instruments that carry it */
+  const M = {
+    /* modern: calm and fluttering, 88 BPM, D major. Royal-road progression Gmaj9 A6/9 F#m11 Bm9; the second half borrows Bbmaj9 for a lift */
+    modern: { bpm: 88, delay: .511, fn: calm, chords: [[43, 59, 62, 66, 69], [45, 61, 64, 66, 71], [42, 61, 64, 69, 71], [47, 62, 66, 69, 73], [43, 62, 66, 71, 74], [45, 61, 64, 69, 71], [38, 61, 64, 66, 69], [45, 62, 64, 67, 71],
+      [43, 59, 62, 66, 69], [45, 61, 64, 66, 71], [42, 61, 64, 69, 71], [47, 62, 66, 69, 73], [43, 62, 66, 71, 74], [45, 61, 64, 69, 71], [46, 62, 65, 69, 72], [45, 62, 64, 67, 71]] },
+    tower: { bpm: 56, chords: [[50, 57, 64, 66], [47, 54, 57, 64], [43, 50, 54, 61], [45, 52, 59, 62]], pad: { vol: .055, cutoff: 1100, rv: .8, attack: 2, release: 3 }, arp: { inst: 'bell', pat: [0, 4, 8, 12], oct: 12, p: .75, o: { vol: .035, ratio: 3.5, index: 1.6, decay: 3.4, rv: .9, dl: .45 } }, drone: { ms: [38], o: { vol: .045, cutoff: 220, wave: 'sine', rv: .4 } } },
+    f1: { bpm: 84, chords: [[50, 53, 57, 62], [48, 52, 55, 60], [46, 50, 53, 58], [45, 49, 52, 57]], pad: { vol: .045, cutoff: 1200, rv: .6 }, bass: { vol: .07, cutoff: 420, wave: 'sawtooth', beats: [0, 8] }, arp: { inst: 'pluck', pat: [0, 2, 4, 6, 8, 10, 12, 14], oct: 12, up: true, o: { vol: .045, h2: .35, decay: 1.5, bright: 3400, rv: .45 } }, lead: { scale: 'dor', root: 62, every: 8, p: .5, len: 7, o: { vol: .035, wave: 'sawtooth', cutoff: 1100, attack: .3, vib: 4, rv: .6 } }, drums: { taiko: [0], vol: .18 } },
+    f2: { bpm: 70, chords: [[45, 52, 57, 62], [43, 50, 55, 62], [41, 48, 53, 60], [43, 50, 55, 62]], pad: { vol: .035, cutoff: 800, wave: 'triangle', rv: .6 }, drone: { ms: [33, 40], o: { vol: .04, cutoff: 300, wave: 'sawtooth', rv: .3 } }, arp: { inst: 'pluck', pat: [0, 3, 6, 8, 11, 14], scale: 'mpen', root: 69, o: { vol: .05, bend: true, h2: .4, decay: 1.9, bright: 3000, rv: .5, dl: .2 } }, lead: { scale: 'mpen', root: 69, every: 8, p: .45, len: 6, o: { vol: .04, wave: 'sine', vib: 14, attack: .2, breath: true, cutoff: 3200, rv: .6 } }, drums: { block: [0, 6], vol: .05 } },
+    f3: { bpm: 104, chords: [[45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [48, 55, 60, 64], [43, 50, 55, 59, 62]], pad: { vol: .035, cutoff: 1500, rv: .4, attack: .6 }, bass: { vol: .07, cutoff: 600, wave: 'sawtooth', pluck: true, every: 2, oct8: true }, arp: { inst: 'pluck', pat: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], oct: 12, o: { vol: .022, wave: 'sawtooth', h2: 0, decay: .22, bright: 2600, dl: .35 } }, drums: { kick: [0, 4, 8, 12], hat: [2, 6, 10, 14], clap: [4, 12], vol: .2 } },
+    f4: { bpm: 84, spb: 12, chords: [[48, 55, 60, 63], [44, 51, 56, 60], [41, 48, 53, 56], [43, 50, 55, 59]], pad: { vol: .05, kind: 'organ', cutoff: 1800, rv: .7, attack: .8 }, bass: { vol: .07, cutoff: 380, wave: 'sawtooth', beats: [0] }, arp: { inst: 'pluck', pat: [4, 6, 8, 10], oct: 12, o: { vol: .035, wave: 'sawtooth', h2: .2, decay: .7, bright: 4200, rv: .45 } }, lead: { scale: 'hm', root: 60, every: 12, p: .4, len: 10, o: { vol: .03, wave: 'sawtooth', cutoff: 2000, vib: 12, attack: .25, rv: .7 } } },
+    f5: { bpm: 66, chords: [[41, 48, 52, 57, 60], [43, 50, 55, 59], [40, 47, 50, 55], [45, 52, 55, 60]], pad: { vol: .045, cutoff: 900, wave: 'triangle', rv: .7 }, arp: { inst: 'pluck', pat: [0, 3, 6, 10, 13], oct: 12, o: { vol: .045, wave: 'sine', h2: .15, decay: 1.2, bright: 2600, rv: .5, dl: .3 } }, lead: { scale: 'lyd', root: 65, every: 8, p: .4, len: 6, o: { vol: .04, wave: 'sine', vib: 10, attack: .2, breath: true, rv: .6 } }, spark: { scale: 'lyd', root: 89, p: .07, o: { vol: .02, ratio: 2.76, index: 1.2, decay: 2.2, rv: .8 } } },
+    f6: { bpm: 48, chords: [[38, 50, 53, 57], [34, 46, 50, 53], [43, 50, 55, 58], [45, 52, 57, 61]], pad: { vol: .06, kind: 'choir', rv: .9, attack: 2.2, release: 3 }, drone: { ms: [26, 33], o: { vol: .05, cutoff: 160, wave: 'sawtooth', rv: .4 } }, toll: { m: 50, bars: 2, o: { vol: .06, ratio: 1.4, index: 3, decay: 7, rv: .9 } }, spark: { scale: 'aeo', root: 74, p: .03, o: { vol: .018, ratio: 3.5, index: 1, decay: 3, rv: 1 } } },
+    f7: { bpm: 92, chords: [[40, 47, 52, 55], [41, 48, 53, 57], [40, 47, 52, 55], [38, 45, 50, 53]], pad: { vol: .04, cutoff: 700, rv: .5, attack: .4 }, drone: { ms: [28], o: { vol: .05, cutoff: 200, wave: 'sawtooth' } }, bass: { vol: .06, cutoff: 300, wave: 'sawtooth', beats: [0, 3, 8, 10] }, drums: { taiko: [0, 3, 8, 10], block: [12, 14], vol: .28 }, lead: { scale: 'phr', root: 64, every: 4, p: .2, len: 3, o: { vol: .03, wave: 'sawtooth', cutoff: 900, attack: .05, vib: 2, rv: .4 } } },
+    f8: { bpm: 72, chords: [[48, 55, 59, 62, 64], [48, 54, 57, 62], [45, 52, 55, 59, 62], [41, 48, 52, 57, 59]], pad: { vol: .045, cutoff: 1800, rv: .8, attack: 2 }, arp: { inst: 'bell', pat: [0, 2, 4, 6, 8, 10, 12, 14], oct: 24, up: true, o: { vol: .022, ratio: 3.5, index: 1.4, decay: 2.6, rv: .7, dl: .5 } }, spark: { scale: 'lyd', root: 84, p: .06, o: { vol: .018, ratio: 5, index: 1, decay: 2, rv: .9 } } },
+    f9: { bpm: 60, chords: [[50, 57, 62, 66], [49, 57, 61, 64], [47, 54, 59, 62], [43, 55, 59, 62]], pad: { vol: .06, kind: 'choir', rv: .9, attack: 2, release: 3 }, arp: { inst: 'pluck', pat: [0, 2, 4, 6, 8, 10, 12, 14], oct: 12, up: true, o: { vol: .035, h2: .35, decay: 2, bright: 3800, rv: .7 } }, toll: { m: 86, bars: 1, o: { vol: .025, ratio: 3.5, index: 1.5, decay: 4, rv: .9 } } }
+  };
+  const TRIM = { modern: 1.45, tower: .97, f1: .93, f2: 1, f3: 1.25, f4: .87, f5: 1.02, f6: 1.16, f7: 1.22, f8: 1.21, f9: .9 };
+  function build(ctx) {
+    c = ctx; const sr = c.sampleRate;
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -20; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = .01; comp.release.value = .3; comp.connect(c.destination);
+    master = c.createGain(); master.gain.value = 0; master.connect(comp);
+    const rev = c.createConvolver(), n = Math.floor(sr * 3.4), ir = c.createBuffer(2, n, sr);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.6); }
+    rev.buffer = ir; const rOut = c.createGain(); rOut.gain.value = .5; rev.connect(rOut); rOut.connect(master);
+    const dly = c.createDelay(2), fb = c.createGain(), dlp = c.createBiquadFilter(), dOut = c.createGain(); dly.delayTime.value = .42; fb.gain.value = .32; dlp.type = 'lowpass'; dlp.frequency.value = 2600; dOut.gain.value = .32; dly.connect(dlp); dlp.connect(fb); fb.connect(dly); dlp.connect(dOut); dOut.connect(master); dOut.connect(rev);
+    buses = { dry: master, rev, dly };
+    noiseBuf = c.createBuffer(1, sr, sr); const nd = noiseBuf.getChannelData(0); for (let i = 0; i < sr; i++) nd[i] = Math.random() * 2 - 1;
+  }
+  /* a theme with its own echo time gets a private delay line, so switching never bends the old theme's echoes */
+  function group(dt) { const g = { dry: c.createGain(), rev: c.createGain(), dly: c.createGain(), own: [] }; g.dry.connect(buses.dry); g.rev.connect(buses.rev);
+    if (dt) { const d = c.createDelay(2), fb = c.createGain(), lp = c.createBiquadFilter(), out = c.createGain(); d.delayTime.value = dt; fb.gain.value = .32; lp.type = 'lowpass'; lp.frequency.value = 2600; out.gain.value = .32; g.dly.connect(d); d.connect(lp); lp.connect(fb); fb.connect(d); lp.connect(out); out.connect(buses.dry); out.connect(buses.rev); g.own.push(d, fb, lp, out); }
+    else g.dly.connect(buses.dly);
+    [g.dry, g.rev, g.dly].forEach(x => { x.gain.value = 0; }); return g; }
+  function fade(g, to, t, dur) { [g.dry, g.rev, g.dly].forEach(x => { x.gain.cancelScheduledValues(t); x.gain.setValueAtTime(x.gain.value, t); x.gain.linearRampToValueAtTime(to, t + dur); }); }
+  function route(node, o, g) { node.connect(g.dry); [['rv', g.rev], ['dl', g.dly]].forEach(([k, bus]) => { if (o[k]) { const s = c.createGain(); s.gain.value = o[k]; node.connect(s); s.connect(bus); } }); }
+  const I = {
+    pluck(m, t, o, g) { const f = mtf(m), d = o.decay || 1.4, br = o.bright || 3200, a = c.createOscillator(), b = c.createOscillator(), bg = c.createGain(), lp = c.createBiquadFilter(), v = c.createGain();
+      a.type = o.wave || 'triangle'; b.type = 'sine'; a.frequency.setValueAtTime(o.bend ? f * 1.04 : f, t); if (o.bend) a.frequency.exponentialRampToValueAtTime(f, t + .14); b.frequency.value = f * 2; bg.gain.value = o.h2 == null ? .3 : o.h2;
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(br, t); lp.frequency.exponentialRampToValueAtTime(Math.max(260, br * .2), t + d);
+      v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(o.vol, t + .006); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      a.connect(lp); b.connect(bg); bg.connect(lp); lp.connect(v); route(v, o, g); a.start(t); b.start(t); a.stop(t + d + .05); b.stop(t + d + .05); },
+    bell(m, t, o, g) { const f = mtf(m), d = o.decay || 3.2, car = c.createOscillator(), mod = c.createOscillator(), mg = c.createGain(), v = c.createGain();
+      car.frequency.value = f; mod.frequency.value = f * (o.ratio || 3.5); mg.gain.setValueAtTime(f * (o.index || 2.2), t); mg.gain.exponentialRampToValueAtTime(f * .02 + .01, t + d);
+      mod.connect(mg); mg.connect(car.frequency); car.connect(v); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(o.vol, t + .01); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+      route(v, o, g); car.start(t); mod.start(t); car.stop(t + d + .05); mod.stop(t + d + .05); },
+    pad(ms, t, dur, o, g) { const v = c.createGain(), a = o.attack || 1.4, r = o.release || 2, hold = Math.max(a, dur), peak = o.vol / Math.sqrt(ms.length), end = t + hold + r + .1;
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(peak, t + a); v.gain.setValueAtTime(peak, t + hold); v.gain.linearRampToValueAtTime(0, t + hold + r);
+      let input;
+      if (o.kind === 'choir') { const b1 = c.createBiquadFilter(), b2 = c.createBiquadFilter(), mix = c.createGain(); b1.type = b2.type = 'bandpass'; b1.frequency.value = 760; b2.frequency.value = 1180; b1.Q.value = 3; b2.Q.value = 4; mix.gain.value = 2.2; input = c.createGain(); input.connect(b1); input.connect(b2); b1.connect(mix); b2.connect(mix); mix.connect(v); }
+      else { const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = o.cutoff || 900; lp.Q.value = .6; lp.connect(v); input = lp; }
+      ms.forEach(m => { const f = mtf(m);
+        if (o.kind === 'organ') [[1, 1], [2, .45], [3, .22], [4, .14]].forEach(([h, gv]) => { const os = c.createOscillator(), og = c.createGain(); os.type = 'sine'; os.frequency.value = f * h; og.gain.value = gv; os.connect(og); og.connect(input); os.start(t); os.stop(end); });
+        else [-7, 7].forEach(dt => { const os = c.createOscillator(); os.type = o.wave || 'sawtooth'; os.frequency.value = f; os.detune.value = dt + (Math.random() - .5) * 5; os.connect(input); os.start(t); os.stop(end); }); });
+      route(v, o, g); },
+    bass(m, t, dur, o, g) { const os = c.createOscillator(), lp = c.createBiquadFilter(), v = c.createGain(), cf = o.cutoff || 500; os.type = o.wave || 'triangle'; os.frequency.value = mtf(m); lp.type = 'lowpass'; lp.frequency.setValueAtTime(cf, t); if (o.pluck) lp.frequency.exponentialRampToValueAtTime(Math.max(120, cf * .3), t + dur);
+      v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(o.vol, t + .02); v.gain.setValueAtTime(o.vol, t + dur * .7); v.gain.exponentialRampToValueAtTime(.0001, t + dur + .15);
+      os.connect(lp); lp.connect(v); route(v, o, g); os.start(t); os.stop(t + dur + .2);
+      if (o.sub) { const so = c.createOscillator(), sg = c.createGain(); so.type = 'sine'; so.frequency.value = mtf(m); sg.gain.value = o.sub; so.connect(sg); sg.connect(v); so.start(t); so.stop(t + dur + .2); } },
+    lead(m, t, dur, o, g) { const os = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), lp = c.createBiquadFilter(), v = c.createGain(), a = o.attack || .15;
+      os.type = o.wave || 'sine'; os.frequency.value = mtf(m); lfo.frequency.value = 5.2; lg.gain.value = o.vib || 9; lfo.connect(lg); lg.connect(os.detune); lp.type = 'lowpass'; lp.frequency.value = o.cutoff || 2600;
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(o.vol, t + a); v.gain.setValueAtTime(o.vol, t + Math.max(a, dur - .2)); v.gain.linearRampToValueAtTime(0, t + dur + .35);
+      os.connect(lp); lp.connect(v); route(v, o, g); os.start(t); lfo.start(t); os.stop(t + dur + .4); lfo.stop(t + dur + .4);
+      if (o.breath) { const n = c.createBufferSource(), bp = c.createBiquadFilter(), ng = c.createGain(); n.buffer = noiseBuf; bp.type = 'bandpass'; bp.frequency.value = mtf(m) * 2; bp.Q.value = 2; ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(o.vol * .5, t + a * .6); ng.gain.linearRampToValueAtTime(0, t + Math.min(dur, .9)); n.connect(bp); bp.connect(ng); route(ng, o, g); n.start(t); n.stop(t + Math.min(dur, .9) + .05); } },
+    drum(k, t, o, g) { const v = c.createGain();
+      if (k === 'kick' || k === 'taiko') { const os = c.createOscillator(), kick = k === 'kick', d = kick ? .38 : .7; os.type = 'sine'; os.frequency.setValueAtTime(kick ? 120 : (o.hz || 95), t); os.frequency.exponentialRampToValueAtTime(kick ? 42 : (o.hz ? o.hz * .55 : 48), t + d * .6); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(o.vol, t + .005); v.gain.exponentialRampToValueAtTime(.0001, t + d); os.connect(v); os.start(t); os.stop(t + d + .05);
+        if (!kick) { const n = c.createBufferSource(), lp = c.createBiquadFilter(), ng = c.createGain(); n.buffer = noiseBuf; lp.type = 'lowpass'; lp.frequency.value = 400; ng.gain.setValueAtTime(o.vol * .6, t); ng.gain.exponentialRampToValueAtTime(.0001, t + .25); n.connect(lp); lp.connect(ng); ng.connect(v); n.start(t); n.stop(t + .3); } }
+      else { const n = c.createBufferSource(), f = c.createBiquadFilter(), d = k === 'hat' ? .05 : k === 'clap' ? .16 : .06; n.buffer = noiseBuf; f.type = k === 'hat' ? 'highpass' : 'bandpass'; f.frequency.value = o.hz || (k === 'hat' ? 7500 : k === 'clap' ? 1500 : 2200); f.Q.value = k === 'block' ? 8 : 1; v.gain.setValueAtTime(o.vol, t); v.gain.exponentialRampToValueAtTime(.0001, t + d); n.connect(f); f.connect(v); n.start(t, Math.random() * .5); n.stop(t + d + .02); }
+      route(v, o, g); },
+    riser(t, dur, o, g) { const n = c.createBufferSource(), bp = c.createBiquadFilter(), v = c.createGain(); n.buffer = noiseBuf; n.loop = true; bp.type = 'bandpass'; bp.Q.value = 1.4; bp.frequency.setValueAtTime(300, t); bp.frequency.exponentialRampToValueAtTime(6000, t + dur); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(o.vol, t + dur); v.gain.linearRampToValueAtTime(0, t + dur + .04); n.connect(bp); bp.connect(v); route(v, o, g); n.start(t); n.stop(t + dur + .08); },
+    drone(ms, o, g, t) { const v = c.createGain(), lp = c.createBiquadFilter(), lfo = c.createOscillator(), lg = c.createGain(), src = [lfo], cf = o.cutoff || 400; lp.type = 'lowpass'; lp.frequency.value = cf; lfo.frequency.value = .07; lg.gain.value = cf * .5; lfo.connect(lg); lg.connect(lp.frequency); lfo.start(t);
+      ms.forEach(m => { const os = c.createOscillator(); os.type = o.wave || 'sawtooth'; os.frequency.value = mtf(m); os.connect(lp); os.start(t); src.push(os); });
+      if (o.noise) { const n = c.createBufferSource(), ng = c.createGain(); n.buffer = noiseBuf; n.loop = true; ng.gain.value = o.noise; n.connect(ng); ng.connect(lp); n.start(t); src.push(n); }
+      v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(o.vol, t + 4); lp.connect(v); route(v, o, g);
+      return { stop(at) { v.gain.cancelScheduledValues(at); v.gain.setValueAtTime(v.gain.value, at); v.gain.linearRampToValueAtTime(0, at + 1.5); src.forEach(x => { try { x.stop(at + 1.6); } catch (e) { } }); } }; }
+  };
+  /* ---- modern: calm and fluttering. A heartbeat pulse, electric piano in broken chords, a melody that arrives halfway ---- */
+  /* melody by loop bar (0-15): a pickup at the end of bar 7, then the tune over bars 8-15 */
+  const CMEL = [[7, 12, 74, 2], [7, 14, 76, 2],
+    [8, 0, 78, 6], [8, 6, 81, 2], [8, 8, 83, 8], [9, 0, 85, 4], [9, 4, 83, 2], [9, 6, 81, 2], [9, 8, 83, 8],
+    [10, 0, 81, 6], [10, 6, 76, 2], [10, 8, 78, 4], [10, 12, 81, 4], [11, 0, 78, 8], [11, 8, 76, 4], [11, 12, 74, 4],
+    [12, 0, 78, 6], [12, 6, 81, 2], [12, 8, 86, 8], [13, 0, 85, 4], [13, 4, 83, 4], [13, 8, 88, 8],
+    [14, 0, 86, 8], [14, 8, 81, 8], [15, 0, 76, 12]];
+  function thump(t, vol, g) { const o = c.createOscillator(), lp = c.createBiquadFilter(), v = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(96, t); o.frequency.exponentialRampToValueAtTime(46, t + .1); lp.type = 'lowpass'; lp.frequency.value = 220; v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(vol, t + .008); v.gain.exponentialRampToValueAtTime(.0001, t + .32); o.connect(lp); lp.connect(v); route(v, {}, g); o.start(t); o.stop(t + .34); }
+  function calm(x, s, t, s16) {
+    const T = x.T, g = x.g, pos = s % 16, cb = Math.floor(s / 16) % 16, B = cb >= 8, ch = T.chords[cb], v = ch.slice(1);
+    if (pos === 0) {
+      I.pad(v, t, 16 * s16, { vol: .016, cutoff: B ? 1100 : 850, rv: .9, dl: .15, attack: 1.2, release: 2.4 }, g);
+      I.bass(ch[0], t, 10 * s16, { vol: .034, cutoff: 380, wave: 'triangle', sub: .4 }, g);
+    }
+    if (pos === 10) I.bass(ch[0], t, 5.5 * s16, { vol: .026, cutoff: 380, wave: 'triangle', sub: .4 }, g);
+    /* electric piano: a rising and falling broken chord on eighths */
+    if (pos % 2 === 0) I.bell(v[[0, 1, 2, 3, 2, 1, 2, 3][pos / 2]], t, { ep: 1, vol: pos % 8 === 0 ? .036 : .028, ratio: 1, index: 1.4, decay: 2, rv: .4, dl: .25 }, g);
+    if (pos % 4 === 2 && Math.random() < (B ? .3 : .18)) I.bell(v[Math.floor(Math.random() * v.length)] + 24, t, { vol: .015, ratio: 3.5, index: 1, decay: 2.2, rv: .8, dl: .4 }, g);
+    /* pulse: soft beats on 1 and 3, then a heartbeat once the melody arrives */
+    (B ? [[0, .14], [3, .08], [8, .12], [11, .07]] : [[0, .09], [8, .06]]).forEach(([p, vol]) => { if (p === pos) thump(t, vol, g); });
+    if (pos % 4 === 2) I.drum('hat', t, { vol: B ? .022 : .014, rv: .2 }, g);
+    if (B && (pos === 4 || pos === 12)) I.drum('clap', t, { vol: .03, rv: .4 }, g);
+    if (cb === 7 && pos === 0) I.riser(t, 16 * s16, { vol: .03, rv: .5 }, g);
+    if (cb === 8 && pos < 4) I.bell([86, 90, 93, 98][pos], t, { vol: .012, ratio: 3.5, index: 1, decay: 2.5, rv: .9, dl: .4 }, g);
+    CMEL.forEach(([nb, np, m, len]) => { if (nb === cb && np === pos) { I.bell(m, t, { mel: 1, vol: .028, ratio: 4, index: 1.2, decay: 1.8, rv: .5, dl: .35 }, g); I.lead(m, t, len * s16, { mel: 1, vol: .02, wave: 'sine', attack: .08, vib: 6, cutoff: 3000, rv: .5, dl: .3 }, g); } });
+  }
+  function step(x, s, t, s16) {
+    if (x.T.fn) return x.T.fn(x, s, t, s16);
+    const T = x.T, spb = T.spb || 16, pos = s % spb, bar = Math.floor(s / spb), ch = T.chords[bar % T.chords.length], g = x.g;
+    if (pos === 0) { if (T.pad) I.pad(T.pad.skipRoot ? ch.slice(1) : ch, t, spb * s16, T.pad, g); if (T.toll && bar % T.toll.bars === 0) I.bell(T.toll.m, t, T.toll.o, g); }
+    if (T.bass) { const b = T.bass, root = b.raw ? ch[0] : (ch[0] >= 40 ? ch[0] - 12 : ch[0]) + (b.shift || 0);
+      if (b.every) { if (pos % b.every === 0) I.bass(root + (b.oct8 && (pos / b.every) % 2 ? 12 : 0), t, s16 * b.every * .9, b, g); }
+      else { const beats = b.beats || [0], i = beats.indexOf(pos); if (i >= 0) I.bass(root, t, ((i + 1 < beats.length ? beats[i + 1] : spb) - pos) * s16 * .95, b, g); } }
+    if (T.arp && T.arp.pat.includes(pos) && (T.arp.p == null || Math.random() < T.arp.p)) { const a = T.arp; let m;
+      if (a.scale) { const sc = SC[a.scale], seq = sc.concat(sc.map(d => d + 12)), L = seq.length * 2 - 2, k = x.ai % L; m = a.root + seq[k < seq.length ? k : L - k]; }
+      else { const base = a.skipRoot ? ch.slice(1) : ch; let tones = a.up ? base.concat(base.map(v => v + 12)) : base; if (a.sorted) tones = [...new Set(tones)].sort((p, q) => p - q); m = tones[x.ai % tones.length] + (a.oct || 0); }
+      const ao = a.sweep ? Object.assign({}, a.o, { bright: a.o.bright * (.55 + .9 * (bar % 8) / 7) }) : a.o;
+      x.ai++; (a.inst === 'bell' ? I.bell : I.pluck)(m, t, ao, g); }
+    if (T.mel) { const mb = bar % T.mel.bars; T.mel.n.forEach(([nb, np, m, len]) => { if (nb === mb && np === pos) { I.bell(m, t, T.mel.o, g); if (T.mel.sus) I.lead(m, t, len * s16, T.mel.sus, g); } }); }
+    const F = T.fill, fb = F && bar % 8 === F.bar;
+    if (T.drums) { const d = T.drums; ['kick', 'taiko', 'hat', 'clap', 'block'].forEach(k => { if (d[k] && d[k].includes(pos) && !(fb && k === 'kick' && F.mute.includes(pos))) I.drum(k, t, { vol: d.vol * (k === 'hat' ? (d.hatMul || .35) : k === 'block' ? .6 : 1), hz: k === 'hat' ? d.hatHz : 0, rv: k === 'taiko' ? .3 : .1 }, g); }); }
+    if (fb) { if (F.clap.includes(pos) && !(T.drums && T.drums.clap && T.drums.clap.includes(pos))) I.drum('clap', t, { vol: (T.drums ? T.drums.vol : .1) * (.55 + .45 * pos / spb), rv: .2 }, g); if (pos === F.riserAt) I.riser(t, (spb - pos) * s16, F.riser, g); }
+    if (T.lead && pos % T.lead.every === 0 && Math.random() < T.lead.p) { const L = T.lead, sc = SC[L.scale], n = sc.length; x.li = Math.max(0, Math.min(n * 2 - 1, x.li + Math.floor(Math.random() * 5) - 2)); I.lead(L.root + sc[x.li % n] + 12 * Math.floor(x.li / n), t, L.len * s16, L.o, g); }
+    if (T.spark && Math.random() < T.spark.p) { const sc = SC[T.spark.scale]; I.bell(T.spark.root + sc[Math.floor(Math.random() * sc.length)], t, T.spark.o, g); }
+  }
+  function tick() { if (!cur || !c) return; const s16 = 60 / cur.T.bpm / 4; if (cur.next < c.currentTime - .5) cur.next = c.currentTime + .05; while (cur.next < c.currentTime + .2) { step(cur, cur.step, cur.next, s16); cur.step++; cur.next += s16; } }
+  function retire(x, now) { fade(x.g, 0, now, 1.8); x.drones.forEach(d => d.stop(now + .2)); setTimeout(() => [x.g.dry, x.g.rev, x.g.dly, ...x.g.own].forEach(n => { try { n.disconnect(); } catch (e) { } }), 4500); }
+  function stop() { clearInterval(iv); iv = 0; if (!c || !master) { cur = null; return; } const now = c.currentTime; master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(0, now + .8); if (cur) { retire(cur, now); cur = null; } }
+  function play(key) {
+    want = key;
+    if (!sound || !music || !M[key]) { stop(); return; }
+    if (!c) { const a = ac(); if (!a) return; try { build(a); } catch (e) { return; } }
+    if (c.state === 'suspended') c.resume().catch(() => { });
+    const now = c.currentTime;
+    master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); master.gain.linearRampToValueAtTime(.6, now + 1.2);
+    if (!cur || cur.key !== key) {
+      if (cur) retire(cur, now);
+      const g = group(M[key].delay); fade(g, TRIM[key] || 1, now, 2.2);
+      cur = { key, T: M[key], g, step: 0, next: now + .12, ai: 0, li: 3, drones: [] };
+      if (cur.T.drone) cur.drones.push(I.drone(cur.T.drone.ms, cur.T.drone.o, g, now));
+    }
+    if (!iv) iv = setInterval(tick, 30);
+  }
+  /*BGM-TEST*/
+  return { play, stop, get key() { return want; } };
+})();
+const bgmKey = r => r.v === 'modern' ? 'modern' : r.v === 'tower' ? 'tower' : 'f' + r.n;
+function syncSound() { [$('#snd'), $('#isnd')].forEach(b => { if (b) b.setAttribute('aria-pressed', String(sound)); }); const l = $('#isnd span'); if (l) l.textContent = sound ? '소리 켜짐' : '소리 꺼짐'; $('#snd').setAttribute('aria-label', sound ? '모든 소리 끄기' : '모든 소리 켜기'); $('#bgm').setAttribute('aria-pressed', String(music)); $('#bgm').setAttribute('aria-label', music ? '배경음악 끄기' : '배경음악 켜기'); }
+function toggleSound() { sound = !sound; try { localStorage.setItem('mansang-sound', sound ? '1' : '0'); } catch (e) { } syncSound(); if (sound) { sfxStatic(.12, .06); if (!introOn && cur) BGM.play(bgmKey(cur)); } else BGM.stop(); }
+function toggleMusic() { music = !music; try { localStorage.setItem('mansang-music', music ? '1' : '0'); } catch (e) { } syncSound(); if (music && !introOn && cur) BGM.play(bgmKey(cur)); else BGM.stop(); }
+
+/* ---------- static noise (치지직) ---------- */
+const nz = $('#noise'), nx = nz.getContext('2d', { alpha: false });
+nz.width = 240; nz.height = 135;
+const nimg = nx.createImageData(240, 135);
+let nzUntil = 0, nzRaf = 0, nzLast = 0, nzT = 0, introOn = true;
+function noiseFrame() { const d = nimg.data, w = 240, h = 135, band = (nzT * 2.2) % (h + 40) - 20; for (let y = 0; y < h; y++) { const boost = Math.abs(y - band) < 9 ? 60 : 0, tear = Math.random() < .03 ? 90 : 0; for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, v = (Math.random() * 200 | 0) + boost + tear; d[i] = d[i + 1] = d[i + 2] = v > 255 ? 255 : v; d[i + 3] = 255; } } nx.putImageData(nimg, 0, 0); nzT++; }
+function nzLoop(t) { if (!introOn && t > nzUntil) { nzRaf = 0; return; } if (t - nzLast > 40) { noiseFrame(); nzLast = t; } nzRaf = requestAnimationFrame(nzLoop); }
+function nzKeep(ms) { nzUntil = Math.max(nzUntil, performance.now() + ms); if (!nzRaf) nzRaf = requestAnimationFrame(nzLoop); }
+function setNoise(op, ms) { nz.style.transition = `opacity ${ms}ms linear`; nz.style.opacity = op; }
+function burst(swap, hard) { return new Promise(res => { sfxStatic(hard ? .5 : .22, hard ? .12 : .07); const dur = hard ? 560 : 380; nzKeep(dur + 500); noiseFrame(); setNoise(reduce ? .25 : hard ? .96 : .6, 50); if (!reduce) document.body.classList.add('tearing'); setTimeout(swap, dur * .45); setTimeout(() => { setNoise(0, 280); document.body.classList.remove('tearing'); }, dur * .62); setTimeout(res, dur * .62 + 300); }); }
+function floorGlitch(swap) { const v = $('#v-floor'); sfxStatic(.16, .06); nzKeep(600); noiseFrame(); setNoise(reduce ? 0 : .3, 0); swap(); v.classList.remove('fg'); void v.offsetWidth; v.classList.add('fg'); setTimeout(() => setNoise(0, 240), 110); setTimeout(() => v.classList.remove('fg'), 520); }
+
+/* ---------- particles and cursor glitter ---------- */
+const fx = $('#fx'), fc = fx.getContext('2d'), tr = $('#trail'), tc = tr.getContext('2d');
+let FW = 0, FH = 0, P = [], TH = null, thName = null, trailCol = null, T2 = [], SS = [], raf = 0, last = 0, heroEl = null;
+const SPR = {};
+function hexA(hx, a) { const v = parseInt(hx.slice(1), 16); return `rgba(${v >> 16 & 255},${v >> 8 & 255},${v & 255},${a})`; }
+function sprite(col) { if (SPR[col]) return SPR[col]; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, 'rgba(255,255,255,.95)'); rg.addColorStop(.16, hexA(col, .9)); rg.addColorStop(.42, hexA(col, .28)); rg.addColorStop(1, hexA(col, 0)); g.fillStyle = rg; g.fillRect(0, 0, 64, 64); return (SPR[col] = c); }
+const THEMES = {
+  intro: { n: 80, kind: 'spark', col: ['#ffffff', '#dfe6ff', '#fff1d6'] },
+  tower: { n: 60, kind: 'spark', col: ['#ffffff', '#cfe0ff', '#e8ecff'] },
+  f1: { n: 70, kind: 'dust', col: ['#ffd98a', '#e2b85c', '#fff1c4'] },
+  f2: { n: 34, kind: 'petal', col: ['#f6a3a8', '#ef5b42', '#ffd0d4'] },
+  f3: { n: 120, kind: 'rain', col: ['#34e7ff', '#ff3fb4', '#9ff6ff'] },
+  f4: { n: 60, kind: 'ember', vy: -.4, col: ['#ff3248', '#ff7a85', '#c3001f'] },
+  f5: { n: 46, kind: 'firefly', col: ['#b6ff8a', '#4be391', '#eaffb0'] },
+  f6: { n: 40, kind: 'wisp', col: ['#9fe3dc', '#d8fffb', '#7fb3b0'] },
+  f7: { n: 90, kind: 'ember', vy: -.8, col: ['#ff6a2b', '#ffb347', '#ff3b1f'] },
+  f8: { n: 90, kind: 'star', col: ['#ffffff', '#8fb6ff', '#c9a8ff'] },
+  f9: { n: 60, kind: 'mote', col: ['#fff4d6', '#ffe7a8', '#ffffff'] }
+};
+function size() { const dpr = Math.min(2, window.devicePixelRatio || 1); FW = innerWidth; FH = innerHeight; [fx, tr].forEach(c => { c.width = Math.round(FW * dpr); c.height = Math.round(FH * dpr); }); fc.setTransform(dpr, 0, 0, dpr, 0, 0); tc.setTransform(dpr, 0, 0, dpr, 0, 0); }
+function newP(init) {
+  const t = TH, R = Math.random, p = { x: R() * FW, y: init ? R() * FH : 0, c: t.col[(R() * t.col.length) | 0], ph: R() * 6.283, sp: .0012 + R() * .0028, s: 1, vx: 0, vy: 0, rot: R() * 6.283, vr: (R() - .5) * .04, a: .5 + R() * .5 };
+  switch (t.kind) {
+    case 'spark': p.s = .6 + R() * 1.8; p.vx = (R() - .5) * .08; p.vy = -.03 - R() * .08; break;
+    case 'dust': p.s = .6 + R() * 1.6; p.vy = -(.12 + R() * .3); if (!init) p.y = FH + 10; break;
+    case 'ember': p.s = .7 + R() * 1.7; p.vy = t.vy * (.6 + R() * .9); p.vx = (R() - .5) * .3; if (!init) p.y = FH + 10; break;
+    case 'petal': p.s = 3 + R() * 3.5; p.vx = .25 + R() * .6; p.vy = .45 + R() * .7; if (!init) { p.y = -10; p.x = R() * FW * 1.2 - FW * .2; } break;
+    case 'rain': p.s = 10 + R() * 16; p.vy = 8 + R() * 7; p.vx = -1.4; p.a = .25 + R() * .45; if (!init) { p.y = -30; p.x = R() * (FW + 200); } break;
+    case 'firefly': p.s = 1 + R() * 1.5; p.vx = (R() - .5) * .4; p.vy = (R() - .5) * .4; break;
+    case 'wisp': p.s = 1.4 + R() * 2.4; p.a = .3 + R() * .35; p.vy = -(.15 + R() * .3); if (!init) p.y = FH + 20; break;
+    case 'star': p.s = .5 + R() * 1.6; break;
+    case 'mote': p.s = 1 + R() * 2; p.vy = .12 + R() * .3; p.vx = (R() - .5) * .1; if (!init) p.y = -10; break;
+  }
+  return p;
+}
+function setFx(name) { thName = name; TH = name ? THEMES[name] : null; P = []; SS = []; if (TH) { const n = Math.round(TH.n * (reduce ? .3 : 1) * Math.min(1, FW / 1200 + .35)); for (let i = 0; i < n; i++) P.push(newP(true)); } heroEl = name === 'tower' ? $('.t-hero') : name && name[0] === 'f' ? $('.f-hero') : null; kick(); }
+function star4(c, x, y, r) { c.beginPath(); c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.fill(); }
+function drawP(dt, t) {
+  const k = TH.kind, hb = heroEl && !introOn ? heroEl.getBoundingClientRect().bottom : FH;
+  fc.globalCompositeOperation = k === 'petal' ? 'source-over' : 'lighter';
+  for (const p of P) {
+    if (k === 'petal') { p.x += p.vx * dt + Math.sin(t * .001 + p.ph) * .3; p.y += p.vy * dt; p.rot += p.vr * dt; }
+    else if (k === 'firefly') { p.vx = Math.max(-.5, Math.min(.5, p.vx + (Math.random() - .5) * .03 * dt)); p.vy = Math.max(-.5, Math.min(.5, p.vy + (Math.random() - .5) * .03 * dt)); p.x += p.vx * dt; p.y += p.vy * dt; }
+    else if (k === 'wisp' || k === 'dust' || k === 'mote' || k === 'ember') { p.x += (p.vx + Math.sin(t * .0008 + p.ph) * .18) * dt; p.y += p.vy * dt; }
+    else { p.x += p.vx * dt; p.y += p.vy * dt; }
+    if (p.y < -30 || p.y > FH + 30 || p.x < -60 || p.x > FW + 60) { if (k === 'firefly' || k === 'star' || k === 'spark') { p.x = (p.x + FW) % FW; p.y = (p.y + FH) % FH; } else Object.assign(p, newP(false)); }
+    let a = p.a;
+    if (k === 'spark' || k === 'star') { const w = .5 + .5 * Math.sin(t * p.sp + p.ph); a *= .12 + .88 * w * w * w; }
+    else if (k === 'ember') a *= .55 + .45 * Math.sin(t * .012 + p.ph);
+    else if (k === 'firefly') a *= .2 + .8 * Math.pow(.5 + .5 * Math.sin(t * .0022 + p.ph), 2);
+    else if (k === 'dust' || k === 'mote') a *= .4 + .6 * (.5 + .5 * Math.sin(t * p.sp + p.ph));
+    if (p.y > hb) a *= .25;
+    if (a < .02) continue;
+    if (k === 'rain') { fc.globalAlpha = a; fc.strokeStyle = p.c; fc.lineWidth = 1; fc.beginPath(); fc.moveTo(p.x, p.y); fc.lineTo(p.x + p.vx * 2, p.y + p.s); fc.stroke(); }
+    else if (k === 'petal') { fc.globalAlpha = a * .9; fc.fillStyle = p.c; fc.save(); fc.translate(p.x, p.y); fc.rotate(p.rot); fc.scale(1, Math.abs(Math.sin(t * .002 + p.ph)) * .8 + .2); fc.beginPath(); fc.ellipse(0, 0, p.s, p.s * .6, 0, 0, 6.283); fc.fill(); fc.restore(); }
+    else { const sz = (k === 'wisp' ? 7 : k === 'firefly' ? 9 : 6) * p.s; fc.globalAlpha = a; fc.drawImage(sprite(p.c), p.x - sz, p.y - sz, sz * 2, sz * 2); if ((k === 'spark' || k === 'star') && a > .6) { fc.fillStyle = p.c; fc.globalAlpha = (a - .6) * 1.8; const L = p.s * 7; fc.fillRect(p.x - L, p.y - .5, L * 2, 1); fc.fillRect(p.x - .5, p.y - L, 1, L * 2); } }
+  }
+  if (k === 'star') { if (!reduce && Math.random() < .004 * dt && SS.length < 2) SS.push({ x: FW * (.3 + Math.random() * .8), y: Math.random() * FH * .45, l: 1 }); SS = SS.filter(s => (s.l -= .02 * dt) > 0); SS.forEach(s => { s.x -= 9 * dt; s.y += 3.2 * dt; const g = fc.createLinearGradient(s.x, s.y, s.x + 120, s.y - 42); g.addColorStop(0, `rgba(255,255,255,${s.l})`); g.addColorStop(1, 'rgba(143,182,255,0)'); fc.globalAlpha = 1; fc.strokeStyle = g; fc.lineWidth = 1.5; fc.beginPath(); fc.moveTo(s.x, s.y); fc.lineTo(s.x + 120, s.y - 42); fc.stroke(); }); }
+  fc.globalAlpha = 1; fc.globalCompositeOperation = 'source-over';
+}
+function drawT(dt) { tc.globalCompositeOperation = 'lighter'; for (let i = T2.length - 1; i >= 0; i--) { const p = T2[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += .015 * dt; p.l -= .028 * dt; if (p.l <= 0) { T2.splice(i, 1); continue; } const r = p.s * p.l; tc.globalAlpha = p.l * .85; tc.drawImage(sprite(p.c), p.x - r * 2.2, p.y - r * 2.2, r * 4.4, r * 4.4); tc.fillStyle = p.c; star4(tc, p.x, p.y, r * 1.7); } tc.globalAlpha = 1; tc.globalCompositeOperation = 'source-over'; }
+function frame(t) { const dt = Math.min(3, (t - (last || t)) / 16.7); last = t; fc.clearRect(0, 0, FW, FH); tc.clearRect(0, 0, FW, FH); let any = false; if (TH && !document.hidden) { any = true; drawP(dt, t); } if (T2.length) { any = true; drawT(dt); } if (any) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; } }
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+/* ---------- modal ---------- */
+const modal = $('#modal');
+let mL = [], mI = 0, mFrom = null;
+function fillM() {
+  const c = mL[mI], dk = c.world === 'modern' && c.aff === '흑성회';
+  modal.classList.toggle('mm', c.world === 'modern'); modal.classList.toggle('dk', dk);
+  modal.style.setProperty('--acc', c.world === 'modern' ? (dk ? '#ff5a4e' : '#b3241b') : ACC[c.floor - 1]);
+  $('#mPic').innerHTML = pic(c);
+  const f = c.floor ? FLOORS[c.floor - 1] : null;
+  const rows = c.world === 'modern'
+    ? [['외모', esc(c.look)], ['클래스', esc(c.cls)], ['성별', esc(c.sex)], ['성격', chipsH(c.traits)], ['고유능력', `「${esc(c.ability)}」`, 'ab'], ['말투', esc(c.speech)], ['배후성', `[${esc(c.star)}]`, 'ab']]
+    : [['소속', esc(c.aff)], ['직위', esc(c.title)], ['외모', c.look ? esc(c.look) : ''], ['성별', esc(c.sex)], ['성격', chipsH(c.traits)], ['말투', esc(c.speech)]];
+  $('#mInfo').innerHTML = `<p class="a">${c.world === 'modern' ? esc(c.aff) : `${f.n}층 ${esc(f.kind)} ${esc(f.name)}`}</p><h2 id="mName">${esc(c.name)}</h2>${c.admin ? '<span class="adm-tag">탑의 관리자</span>' : ''}<p class="g">${gradeH(c)}</p><dl>${rows.filter(r => r[1]).map(([k, v, cl]) => `<div><dt>${k}</dt><dd${cl ? ` class="${cl}"` : ''}>${v}</dd></div>`).join('')}</dl>`;
+  $('#mPos').textContent = `${mI + 1} / ${mL.length}`;
+}
+function openChar(key, id) { mL = LISTS[key] || MODERN; mI = Math.max(0, mL.findIndex(c => c.id === id)); mFrom = document.activeElement; fillM(); modal.hidden = false; H.classList.add('lock'); sfxStatic(.08, .04); requestAnimationFrame(() => { modal.classList.add('open'); $('.mx', modal).focus({ preventScroll: true }); }); }
+function closeM() { modal.classList.remove('open'); H.classList.remove('lock'); setTimeout(() => { if (!modal.classList.contains('open')) modal.hidden = true; }, 300); if (mFrom && mFrom.focus) mFrom.focus({ preventScroll: true }); }
+function stepM(d) { mI = (mI + d + mL.length) % mL.length; fillM(); const p = $('#mPic .pic'); if (p) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; } sfxStatic(.06, .035); }
+function trap(e) { const f = $$('button, [href], [tabindex]:not([tabindex="-1"])', modal).filter(x => !x.disabled && x.offsetParent !== null); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+
+/* ---------- routing ---------- */
+let cur = null;
+function parse() { const h = (location.hash || '').slice(1), m = /^floor-([1-9])$/.exec(h); return m ? { v: 'floor', n: +m[1] } : h === 'tower' ? { v: 'tower' } : { v: 'modern' }; }
+const worldOf = r => r.v === 'modern' ? 'm' : 't';
+function setView(r) {
+  ['modern', 'tower', 'floor'].forEach(k => { $('#v-' + k).hidden = k !== r.v; });
+  document.body.classList.toggle('w-modern', r.v === 'modern');
+  document.body.classList.toggle('w-tower', r.v !== 'modern');
+  if (r.v === 'floor') renderFloor(r.n); else document.body.style.removeProperty('--acc');
+  $('#sw').classList.toggle('t', r.v !== 'modern');
+  $$('#sw a').forEach(a => a.classList.toggle('on', (a.dataset.w === 'modern') === (r.v === 'modern')));
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => CAMS.forEach((c, svg) => fit(svg)));
+}
+function afterView(r) { if (introOn) return; if (r.v === 'modern') { setFx(null); trailCol = null; } else if (r.v === 'tower') { setFx('tower'); trailCol = '#dfe8ff'; } else { setFx('f' + r.n); trailCol = ACC[r.n - 1]; } BGM.play(bgmKey(r)); }
+function route(first) {
+  const r = parse(), prev = cur; cur = r;
+  if (first || !prev || introOn) { setView(r); afterView(r); return; }
+  if (prev.v === r.v && prev.n === r.n) return;
+  if (!modal.hidden) closeM();
+  if (worldOf(prev) !== worldOf(r)) burst(() => setView(r), true).then(() => afterView(r));
+  else if (prev.v === 'floor' && r.v === 'floor') { floorGlitch(() => setView(r)); afterView(r); }
+  else burst(() => setView(r), false).then(() => afterView(r));
+}
+
+/* ---------- intro ---------- */
+let itimer = 0, entering = false;
+function startIntro() {
+  introOn = true; entering = false; BGM.stop();
+  const el = $('#intro'); el.hidden = false; el.classList.remove('off', 'ready', 'tear', 'boot'); void el.offsetWidth; el.classList.add('boot');
+  H.classList.add('introing', 'lock');
+  setNoise(reduce ? .1 : .18, 0); nzKeep(0);
+  setFx('intro'); trailCol = '#ffffff';
+  const log = $('#ilog'); log.innerHTML = '';
+  const lines = ['차원 신호 감지', '공통 인터페이스 초기화: 레벨 / 고유능력 / 클래스 / 스킬 / 계약', '성좌 채널 응답 확인', '만상탑 기록 보관소 연결'];
+  let li = 0; clearTimeout(itimer);
+  const next = () => { if (!introOn) return; if (li >= lines.length) { el.classList.add('ready'); return; } const p = document.createElement('p'); log.appendChild(p); const s = lines[li++]; let ci = 0; const tick = () => { if (!introOn) return; ci += reduce ? s.length : 2; p.textContent = s.slice(0, ci); if (ci < s.length) itimer = setTimeout(tick, 16); else { p.classList.add('ok'); itimer = setTimeout(next, 140); } }; tick(); };
+  itimer = setTimeout(next, 420);
+}
+function enter() {
+  if (!introOn || entering) return; entering = true;
+  ac(); sfxStatic(.62, .14); sfxThump();
+  const el = $('#intro');
+  setNoise(.95, 40); el.classList.add('tear');
+  setTimeout(() => { el.classList.add('off'); setNoise(0, 420); }, reduce ? 0 : 280);
+  setTimeout(() => { el.hidden = true; el.classList.remove('boot', 'tear', 'off', 'ready'); introOn = false; entering = false; H.classList.remove('introing', 'lock'); clearTimeout(itimer); nzKeep(0); afterView(cur || parse()); }, reduce ? 60 : 860);
+}
+
+/* ---------- events ---------- */
+addEventListener('hashchange', () => route(false));
+addEventListener('resize', () => { size(); if (TH) setFx(thName); });
+document.addEventListener('visibilitychange', () => { if (AC) { if (document.hidden) AC.suspend().catch(() => { }); else if (sound) AC.resume().catch(() => { }); } if (!document.hidden) kick(); });
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('pic')) { t.parentNode.classList.add('noimg'); t.remove(); } }, true);
+$('#intro').addEventListener('click', e => { if (e.target.closest('#isnd')) return; enter(); });
+$('#isnd').addEventListener('click', e => { e.stopPropagation(); toggleSound(); });
+$('#snd').addEventListener('click', toggleSound);
+$('#bgm').addEventListener('click', toggleMusic);
+$('#rp').addEventListener('click', startIntro);
+$('#mPrev').addEventListener('click', () => stepM(-1));
+$('#mNext').addEventListener('click', () => stepM(1));
+document.addEventListener('click', e => {
+  const t = e.target; if (!t.closest) return;
+  if (t.closest('[data-close]')) { closeM(); return; }
+  const card = t.closest('[data-cid]'); if (card) { openChar(card.dataset.list, card.dataset.cid); return; }
+  const tier = t.closest('#tScene [data-f]'); if (tier) { location.hash = 'floor-' + tier.dataset.f; return; }
+  const j = t.closest('[data-jump]'); if (j) { const el = document.getElementById(j.dataset.jump); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+});
+document.addEventListener('keydown', e => {
+  if (introOn) { if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') && !(e.target.closest && e.target.closest('#isnd'))) { e.preventDefault(); enter(); } return; }
+  if (!modal.hidden) { if (e.key === 'Escape') closeM(); else if (e.key === 'ArrowRight') stepM(1); else if (e.key === 'ArrowLeft') stepM(-1); else if (e.key === 'Tab') trap(e); return; }
+  if (!e.target.closest || (e.key !== 'Enter' && e.key !== ' ')) return;
+  const card = e.target.closest('[data-cid]'); if (card && card.tagName !== 'BUTTON') { e.preventDefault(); openChar(card.dataset.list, card.dataset.cid); return; }
+  const tier = e.target.closest('#tScene .tier'); if (tier) { e.preventDefault(); location.hash = 'floor-' + tier.dataset.f; }
+});
+const hovTier = n => $$('#tScene [data-f]').forEach(el => el.classList.toggle('hov', el.dataset.f === n));
+$('#tScene').addEventListener('pointerover', e => { const el = e.target.closest && e.target.closest('[data-f]'); hovTier(el ? el.dataset.f : null); });
+$('#tScene').addEventListener('pointerleave', () => hovTier(null));
+$('#tScene').addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-f]'); if (el) hovTier(el.dataset.f); });
+$('#tScene').addEventListener('focusout', () => hovTier(null));
+addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !trailCol || reduce) return; for (let i = 0; i < 2; i++) T2.push({ x: e.clientX + (Math.random() - .5) * 8, y: e.clientY + (Math.random() - .5) * 8, vx: (Math.random() - .5) * .6, vy: -.2 - Math.random() * .6, l: 1, s: 2 + Math.random() * 4, c: Math.random() < .3 ? '#ffffff' : trailCol }); if (T2.length > 90) T2.splice(0, T2.length - 90); kick(); }, { passive: true });
+document.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !e.target.closest) return; const card = e.target.closest('.lic,.cc'); if (!card) return; const b = card.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height; card.style.setProperty('--hx', (px * 100).toFixed(1) + '%'); card.style.setProperty('--hy', (py * 100).toFixed(1) + '%'); card.style.setProperty('--gx', (px * 60).toFixed(1) + 'px'); card.style.setProperty('--gy', (py * 60).toFixed(1) + 'px'); if (!reduce) card.style.transform = `rotateX(${((.5 - py) * 10).toFixed(2)}deg) rotateY(${((px - .5) * 12).toFixed(2)}deg)`; }, { passive: true });
+document.addEventListener('pointerout', e => { if (!e.target.closest) return; const card = e.target.closest('.lic,.cc'); if (card && !card.contains(e.relatedTarget)) card.style.transform = ''; });
+
+/* ---------- boot ---------- */
+try { history.scrollRestoration = 'manual'; } catch (e) { }
+syncSound();
+size();
+try { glitterTex(); } catch (e) { }
+try { $('#iTower').innerHTML = introTower(); } catch (e) { console.error(e); }
+try { renderModern(); } catch (e) { console.error(e); }
+try { renderTower(); } catch (e) { console.error(e); }
+try { route(true); } catch (e) { console.error(e); }
+if ('IntersectionObserver' in window) { const sb = $$('#subnav button'); const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) sb.forEach(b => b.classList.toggle('on', b.dataset.jump === en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' }); ['m-open', 'm-rules', 'm-rank', 'm-class', 'm-flow', 'm-orgs'].forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); }); }
+startIntro();
+}
+</script>
+</body>
+</html>
